@@ -13,12 +13,12 @@
     { key: "graph", title: "GraphQL Dash", lang: "JS", line: "My Zone01 stats as hand-drawn SVG charts.", url: "https://moseeh.github.io/graphql/" }
   ];
   var posts = [
-    ["2025-10-31", "Two Paths to Safety: How Go and Rust Made Opposite Bets", "https://dev.to/moseeh_52/two-paths-to-safety-how-go-and-rust-made-opposite-bets-2980"],
-    ["2025-06-20", "Getting Started with Clap: Rust CLI Apps", "https://dev.to/moseeh_52/getting-started-with-clap-a-beginners-guide-to-rust-cli-apps-1n3f"],
-    ["2025-06-14", "Getting Started with Electron", "https://dev.to/moseeh_52/getting-started-with-electron-a-guide-to-building-desktop-apps-5cm6"],
-    ["2025-02-18", "Building Modern SPAs with Vanilla JavaScript", "https://dev.to/moseeh_52/building-modern-spas-with-vanilla-javascript-a-beginners-guide-9a3"],
-    ["2024-10-07", "os.Stat() vs os.Lstat() in Go", "https://dev.to/moseeh_52/understanding-osstat-vs-oslstat-in-go-file-and-symlink-handling-3p5d"],
-    ["2024-05-16", "bufio.Scanner vs os.ReadFile in Go", "https://dev.to/moseeh_52/efficient-file-reading-in-go-mastering-bufionewscanner-vs-osreadfile-4h05"]
+    ["2025-10-31", "Two Paths to Safety: How Go and Rust Made Opposite Bets", "https://dev.to/moseeh_52/two-paths-to-safety-how-go-and-rust-made-opposite-bets-2980", 6],
+    ["2025-06-20", "Getting Started with Clap: Rust CLI Apps", "https://dev.to/moseeh_52/getting-started-with-clap-a-beginners-guide-to-rust-cli-apps-1n3f", 3],
+    ["2025-06-14", "Getting Started with Electron", "https://dev.to/moseeh_52/getting-started-with-electron-a-guide-to-building-desktop-apps-5cm6", 9],
+    ["2025-02-18", "Building Modern SPAs with Vanilla JavaScript", "https://dev.to/moseeh_52/building-modern-spas-with-vanilla-javascript-a-beginners-guide-9a3", 3],
+    ["2024-10-07", "os.Stat() vs os.Lstat() in Go", "https://dev.to/moseeh_52/understanding-osstat-vs-oslstat-in-go-file-and-symlink-handling-3p5d", 4],
+    ["2024-05-16", "bufio.Scanner vs os.ReadFile in Go", "https://dev.to/moseeh_52/efficient-file-reading-in-go-mastering-bufionewscanner-vs-osreadfile-4h05", 4]
   ];
 
   var roles = [
@@ -56,7 +56,7 @@
   var mon = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
   document.getElementById("posts").innerHTML = posts.map(function (p) {
     var d = p[0].split("-");
-    return '<a class="post" href="' + p[2] + '"><span class="d">' + mon[+d[1] - 1] + " " + d[0] + '</span><span class="t">' + p[1] + '</span><span class="arrow">→</span></a>';
+    return '<a class="post" href="' + p[2] + '"><span class="d">' + mon[+d[1] - 1] + " " + d[0] + '</span><span class="t">' + p[1] + '</span><span class="rt">' + p[3] + ' MIN</span><span class="arrow">→</span></a>';
   }).join("");
 
   /* ---------- clock ---------- */
@@ -333,10 +333,15 @@
 
   initMesh();
   var start = performance.now(), last = start;
+  var onScreen = { mesh: true, flow: true };
+  if ("IntersectionObserver" in window) {
+    var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { onScreen[e.target === mesh ? "mesh" : "flow"] = e.isIntersecting; }); });
+    sio.observe(mesh); sio.observe(fc);
+  }
   function frame(now) {
     var dt = Math.max(0, Math.min(now - last, 60)); last = now;
-    try { drawFlow(dt); } catch (e) { console.error(e); }
-    try { drawMesh(); } catch (e) { console.error(e); }
+    if (onScreen.flow) { try { drawFlow(dt); } catch (e) { console.error(e); } }
+    if (onScreen.mesh) { try { drawMesh(); } catch (e) { console.error(e); } }
     live.forEach(function (it) {
       it.t = (it.t || 0) + dt * (it.hover ? 2.2 : 1);
       if (it.vis) paint(it, it.t);

@@ -1,5 +1,4 @@
 :root {
-  /* Moses's terminal palette, pushed louder. Layout: giant type + live canvases, almost no paragraphs. */
   --bg: #0a0a0a;
   --card: #121212;
   --line: #262626;
@@ -16,7 +15,7 @@ html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--text); font-family: var(--mono); font-size: 16px; line-height: 1.5; overflow-x: hidden; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1, h2, h3 { margin: 0; }
 p { margin: 0; }
 .wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
 
@@ -56,7 +55,7 @@ nav a:hover { opacity: 1; color: var(--green); }
 /* Marquee */
 .marquee { border-bottom: 1px solid var(--line); overflow: hidden; padding: 18px 0; }
 .track { display: flex; gap: 40px; width: max-content; animation: slide 38s linear infinite; font-size: clamp(28px, 4vw, 52px); font-weight: 800; text-transform: uppercase; letter-spacing: -.03em; white-space: nowrap; }
-.track span:nth-child(odd) { color: transparent; -webkit-text-stroke: 1px var(--muted); }
+.track span:nth-of-type(odd) { color: transparent; -webkit-text-stroke: 1px var(--muted); }
 .track i { font-style: normal; color: var(--orange); }
 @keyframes slide { to { transform: translateX(-50%); } }
 
@@ -99,9 +98,10 @@ nav a:hover { opacity: 1; color: var(--green); }
 
 /* Writing */
 .posts { border-top: 1px solid var(--line); }
-.post { display: grid; grid-template-columns: 110px 1fr auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .2s, color .2s; }
+.post { display: grid; grid-template-columns: 110px 1fr auto auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .2s, color .2s; }
 .post .d { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 .post .t { font-size: clamp(18px, 2.3vw, 28px); font-weight: 700; letter-spacing: -.025em; }
+.post .rt { color: var(--muted); font-size: 12px; white-space: nowrap; }
 .post .arrow { color: var(--muted); font-size: 20px; transition: transform .2s, color .2s; }
 .post:hover { padding-left: 12px; }
 .post:hover .t { color: var(--green); }
@@ -196,6 +196,7 @@ footer b { color: var(--green); font-weight: 400; }
   .grid { grid-template-columns: 1fr; }
   .post { grid-template-columns: 1fr auto; gap: 4px 16px; }
   .post .d { grid-column: 1 / -1; }
+  .post .rt { display: none; }
   .commit { grid-template-columns: 20px minmax(0, 1fr); gap: 16px; }
   .log::before { left: 9px; }
   .commit .node { margin-left: 2px; }
