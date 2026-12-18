@@ -120,6 +120,24 @@ nav a:hover { opacity: 1; color: var(--green); }
 .socials a { text-decoration: none; color: var(--muted); }
 .socials a:hover { color: var(--green); }
 
+/* Experience: career as a git log */
+.log { list-style: none; margin: 0; padding: 0; position: relative; border-top: 1px solid var(--line); }
+.log::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--green), var(--line) 85%); }
+.commit { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 28px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.commit .node { position: relative; z-index: 1; width: 16px; height: 16px; margin: 4px 0 0 4px; border-radius: 50%; border: 2px solid var(--green); background: var(--bg); }
+.commit.current .node { background: var(--green); box-shadow: 0 0 14px var(--green); animation: pulse 1.6s ease-in-out infinite; }
+.commit .body { display: flex; flex-direction: column; gap: 10px; }
+.commit .line1 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.commit .hash { color: var(--orange); font-weight: 700; }
+.commit .ref { color: var(--green); border: 1px solid var(--green); padding: 1px 8px; font-size: 12px; font-weight: 700; }
+.commit h3 { font-size: clamp(22px, 3vw, 34px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.commit h3 .org { color: var(--muted); font-weight: 500; font-size: .6em; letter-spacing: -.01em; white-space: nowrap; }
+.commit p { color: var(--muted); font-size: 15px; }
+.commit .chips { margin-top: 4px; }
+.commit:hover .chip { border-color: var(--green); color: var(--text); }
+.commit.rise { opacity: 0; transform: translateY(18px); transition: opacity .5s ease-out, transform .5s ease-out; }
+.commit.rise.in { opacity: 1; transform: none; }
+
 /* Agent trace strip */
 .flow { border: 1px solid var(--line); background: #0c0c0c; position: relative; }
 #flowCanvas { width: 100%; height: 340px; display: block; }
@@ -178,11 +196,16 @@ footer b { color: var(--green); font-weight: 400; }
   .grid { grid-template-columns: 1fr; }
   .post { grid-template-columns: 1fr auto; gap: 4px 16px; }
   .post .d { grid-column: 1 / -1; }
+  .commit { grid-template-columns: 20px minmax(0, 1fr); gap: 16px; }
+  .log::before { left: 9px; }
+  .commit .node { margin-left: 2px; }
+  .commit h3 .org { display: block; white-space: normal; margin-top: 4px; font-size: .62em; }
   .now article { padding: 26px; }
   .name .l2 { -webkit-text-stroke-width: 1.5px; }
   #flowCanvas { height: 460px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .track, .caret, .now .when b { animation: none; }
+  .track, .caret, .now .when b, .commit.current .node { animation: none; }
+  .commit.rise { opacity: 1; transform: none; transition: none; }
 }

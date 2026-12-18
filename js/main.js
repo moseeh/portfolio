@@ -21,6 +21,12 @@
     ["2024-05-16", "bufio.Scanner vs os.ReadFile in Go", "https://dev.to/moseeh_52/efficient-file-reading-in-go-mastering-bufionewscanner-vs-osreadfile-4h05"]
   ];
 
+  var roles = [
+    { hash: "a91f3c2", from: "06/2026", to: "NOW", head: true, title: "Full Stack Software Engineer", org: "TechBridge Innovation", line: "Go microservices over gRPC, Vue front ends, AI agents.", tags: ["Go", "gRPC", "Protobuf", "Vue", "AI agents"] },
+    { hash: "7c04e9b", from: "04/2026", to: "09/2026", title: "Backend Software Engineer", org: "Berrijam, via Evarest Technologies", line: "Go and Python services, local LLMs with Ollama, MCP.", tags: ["Go", "Python", "Ollama", "MCP"] },
+    { hash: "3e8d51a", from: "10/2023", to: "03/2026", title: "Software Developer", org: "Zone01 Kisumu", line: "Go, Rust and JavaScript: real-time services, REST, WebSockets, gRPC.", tags: ["Go", "Rust", "JavaScript", "WebSockets", "SQLite"] }
+  ];
+
   /* ---------- static render ---------- */
   var words = ["GO", "gRPC", "AI AGENTS", "RUST", "VUE", "PROTOBUF", "PYTHON", "OLLAMA", "MCP", "TYPESCRIPT", "MICROSERVICES", "WEBSOCKETS", "SYSTEMS"];
   var track = document.getElementById("track"), half = words.map(function (w) { return "<span>" + w + "</span><i>✦</i>"; }).join("");
@@ -33,6 +39,20 @@
     a.innerHTML = '<canvas data-scene="' + p.key + '" aria-hidden="true"></canvas><div class="meta"><div class="top"><span class="lang' + (p.lang === "RUST" ? " rs" : "") + '">' + p.lang + '</span><span>' + (p.key === "graph" ? "LIVE" : "SOURCE") + ' ↗</span></div><h3>' + p.title + "</h3><p>" + p.line + '</p><span class="go">→ open</span></div>';
     grid.appendChild(a);
   });
+  var log = document.getElementById("log");
+  log.innerHTML = roles.map(function (r) {
+    return '<li class="commit' + (r.head ? " current" : "") + '"><span class="node" aria-hidden="true"></span><div class="body">' +
+      '<div class="line1"><span class="hash">' + r.hash + '</span><span class="when">' + r.from + " → " + r.to + "</span>" + (r.head ? '<span class="ref">HEAD -&gt; main</span>' : "") + "</div>" +
+      "<h3>" + r.title + ' <span class="org">@ ' + r.org + "</span></h3><p>" + r.line + '</p><div class="chips">' +
+      r.tags.map(function (t) { return '<span class="chip">' + t + "</span>"; }).join("") + "</div></div></li>";
+  }).join("");
+  if (!REDUCE && "IntersectionObserver" in window) {
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    log.querySelectorAll(".commit").forEach(function (li, i) { li.classList.add("rise"); li.style.transitionDelay = (i * 90) + "ms"; rio.observe(li); });
+  }
+
   var mon = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
   document.getElementById("posts").innerHTML = posts.map(function (p) {
     var d = p[0].split("-");
@@ -350,10 +370,15 @@
   var term = document.getElementById("term"), out = document.getElementById("tout"), tin = document.getElementById("tin");
   function say(html, cls) { var d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = html; out.appendChild(d); out.scrollTop = out.scrollHeight; }
   var cmds = {
-    help: function () { return "whoami · now · stack · projects · contact · clear · sudo hire moses"; },
+    help: function () { return "whoami · now · experience · stack · projects · contact · clear · sudo hire moses"; },
     whoami: function () { return "moses otieno onyango. full-stack engineer, go first. kisumu, kenya. leaning hard into applied ai."; },
     now: function () { return "full-time: go microservices over grpc, vue on top, ai agents inside.\nafter hours: rust systems tools, built from scratch."; },
     stack: function () { return "go · grpc · protobuf · vue · rust · python · typescript · ollama · mcp · sqlite · postgresql · docker · linux"; },
+    experience: function () {
+      return roles.map(function (r) {
+        return '<span class="o">' + r.hash + "</span> " + (r.head ? '<span class="c">(HEAD -&gt; main)</span> ' : "") + r.from + " → " + r.to + "  " + r.title.toLowerCase() + " @ " + r.org.toLowerCase();
+      }).join("\n");
+    },
     projects: function () { return projects.map(function (p) { return "./" + p.title.toLowerCase().replace(/\s+/g, "-") + "  [" + p.lang.toLowerCase() + "]"; }).join("\n"); },
     contact: function () { return "mosesadrian825@gmail.com\ngithub.com/moseeh"; },
     "sudo hire moses": function () { return '<span class="o">[sudo] permission granted.</span>\nopening ./contact …'; }
