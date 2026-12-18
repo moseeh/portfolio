@@ -7,8 +7,8 @@
   var projects = [
     { key: "road", title: "Smart Road", lang: "RUST", line: "Self-driving cars cross an intersection with no traffic lights.", url: "https://github.com/moseeh/smart-road" },
     { key: "forum", title: "Real-Time Forum", lang: "GO", line: "WebSocket chat and live threads, no refreshes.", url: "https://github.com/moseeh/real-time-forum" },
-    { key: "db", title: "GoDB", lang: "GO", line: "Key-value store with a cache and disk persistence.", url: "https://github.com/moseeh/godb" },
-    { key: "filler", title: "Filler Bot", lang: "GO", line: "An AI that fights for territory with heat maps.", url: "https://github.com/moseeh/filler" },
+    { key: "db", title: "GoDB", lang: "GO", line: "In-memory SQL-style database: indexes, joins, REPL and web UI.", url: "https://github.com/moseeh/godb" },
+    { key: "filler", title: "Filler Bot", lang: "RUST", line: "An AI that fights for territory with heat maps.", url: "https://github.com/moseeh/filler" },
     { key: "ants", title: "Lem-in", lang: "GO", line: "Ants through a graph in the fewest possible turns.", url: "https://github.com/moseeh/Go-Projects/tree/main/lem-in" },
     { key: "graph", title: "GraphQL Dash", lang: "JS", line: "My Zone01 stats as hand-drawn SVG charts.", url: "https://moseeh.github.io/graphql/" }
   ];
@@ -22,7 +22,7 @@
   ];
 
   /* ---------- static render ---------- */
-  var words = ["GO", "gRPC", "AI AGENTS", "RUST", "VUE", "RAG", "VERTEX AI", "MICROSERVICES", "WEBSOCKETS", "SYSTEMS"];
+  var words = ["GO", "gRPC", "AI AGENTS", "RUST", "VUE", "PROTOBUF", "PYTHON", "OLLAMA", "MCP", "TYPESCRIPT", "MICROSERVICES", "WEBSOCKETS", "SYSTEMS"];
   var track = document.getElementById("track"), half = words.map(function (w) { return "<span>" + w + "</span><i>✦</i>"; }).join("");
   track.innerHTML = half + half;
 
@@ -61,7 +61,7 @@
   if (!REDUCE) document.querySelectorAll("[data-scramble]").forEach(function (n, i) { setTimeout(function () { scramble(n); }, i * 180); });
 
   /* ---------- rolling tagline ---------- */
-  var lines = ["go engineer building ai agents", "grpc microservices, all day", "rag pipelines you can trust", "rustacean on weekends", "currently: wiring llms into prod"];
+  var lines = ["go engineer building ai agents", "grpc microservices, all day", "rustacean on weekends", "currently: wiring agents into go services"];
   var roll = document.getElementById("roll");
   if (!REDUCE) {
     var li = 0, ci = lines[0].length, del = true;
@@ -351,9 +351,9 @@
   function say(html, cls) { var d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = html; out.appendChild(d); out.scrollTop = out.scrollHeight; }
   var cmds = {
     help: function () { return "whoami · now · stack · projects · contact · clear · sudo hire moses"; },
-    whoami: function () { return "moses otieno onyango. go engineer, kisumu, kenya. leaning hard into applied ai."; },
-    now: function () { return "full-time: go microservices over grpc, vue on top, ai agents inside.\ncontract: rag for portfolio managers on vertex ai search."; },
-    stack: function () { return "go · grpc · vue · rust · typescript · rag · vertex ai search · gcs · docker · linux"; },
+    whoami: function () { return "moses otieno onyango. full-stack engineer, go first. kisumu, kenya. leaning hard into applied ai."; },
+    now: function () { return "full-time: go microservices over grpc, vue on top, ai agents inside.\nafter hours: rust systems tools, built from scratch."; },
+    stack: function () { return "go · grpc · protobuf · vue · rust · python · typescript · ollama · mcp · sqlite · postgresql · docker · linux"; },
     projects: function () { return projects.map(function (p) { return "./" + p.title.toLowerCase().replace(/\s+/g, "-") + "  [" + p.lang.toLowerCase() + "]"; }).join("\n"); },
     contact: function () { return "mosesadrian825@gmail.com\ngithub.com/moseeh"; },
     "sudo hire moses": function () { return '<span class="o">[sudo] permission granted.</span>\nopening ./contact …'; }
