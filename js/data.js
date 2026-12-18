@@ -17,7 +17,7 @@ window.SITE = {
       group: "LANGUAGES",
       items: ["Go", "Rust", "JavaScript / TypeScript", "Python"],
       primary: "Go",
-      used: "Go in all three roles, GoDB, Real-Time Forum and Lem-in · Rust in Smart Road and Filler Bot · JavaScript in GraphQL Dash and Real-Time Forum · Python at Berrijam",
+      used: "Go at work and in GoDB, Real-Time Forum and Lem-in · Rust in Smart Road and Filler Bot · JavaScript in GraphQL Dash and Real-Time Forum · Python at work",
     },
     {
       group: "BACKEND",
@@ -28,12 +28,12 @@ window.SITE = {
         "WebSockets",
         "Microservices",
       ],
-      used: "gRPC and microservices at TechBridge · REST at Berrijam and Zone01 · WebSockets in Real-Time Forum · GraphQL in GraphQL Dash",
+      used: "gRPC, REST and microservices at work · WebSockets in Real-Time Forum · GraphQL in GraphQL Dash",
     },
     {
       group: "FRONTEND",
       items: ["Vue", "React / Next.js"],
-      used: "Vue at TechBridge · React and Next.js in HomeSlice, a team project",
+      used: "Vue at work · React and Next.js in HomeSlice, a team project",
     },
     {
       group: "DATA",
@@ -43,7 +43,7 @@ window.SITE = {
     {
       group: "AI",
       items: ["AI agents", "Ollama", "MCP"],
-      used: "AI agents at TechBridge · Ollama and MCP at Berrijam",
+      used: "AI agents, Ollama and MCP at work",
     },
     {
       group: "TOOLS",
@@ -52,7 +52,7 @@ window.SITE = {
     },
   ],
 
-  /* Experience: newest first. `current: true` adds the CURRENT label. Tech only, no client details. */
+  /* Experience: newest first. The only place company names appear on the site. `current: true` adds the CURRENT label. Tech only, no client details. */
   roles: [
     {
       from: "06/2026",
@@ -122,7 +122,7 @@ window.SITE = {
       scene: "graph",
       title: "GraphQL Dash",
       lang: "JS",
-      line: "My Zone01 stats as hand-drawn SVG charts.",
+      line: "Student progress stats from a GraphQL API as hand-drawn SVG charts.",
       url: "https://moseeh.github.io/graphql/",
       live: true,
     },
