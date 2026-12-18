@@ -50,7 +50,7 @@ window.SITE = {
     },
     {
       group: "TOOLS",
-      items: ["Docker", "Git", "Linux", "CI/CD"],
+      items: ["Docker", "Git", "Linux", "CI/CD", "Claude Code"],
       used: "Docker in Real-Time Forum and Filler Bot · Git and Linux in everything",
     },
   ],
