@@ -114,7 +114,8 @@ nav a:hover { opacity: 1; color: var(--green); }
 .copy { font-family: var(--mono); font-size: 13px; background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 8px 12px; cursor: pointer; }
 .copy:hover { color: var(--green); border-color: var(--green); }
 .socials { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 48px; font-size: 14px; }
-.socials a { text-decoration: none; color: var(--muted); }
+.socials a { text-decoration: none; color: var(--muted); display: inline-flex; align-items: center; gap: 10px; }
+.socials .ico { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .socials a:hover { color: var(--green); }
 
 /* Skills */
