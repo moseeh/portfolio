@@ -171,7 +171,7 @@ window.SITE = {
   /* Mini terminal replies; experience, stack, projects and contact are built from the data above */
   terminal: {
     whoami:
-      "moses otieno onyango. full-stack engineer, go first. kisumu, kenya. leaning hard into applied ai.",
+      "moses otieno onyango. full-stack engineer, go first. nairobi, kenya. leaning hard into applied ai.",
     now: "full-time: go microservices over grpc, vue on top, ai agents inside.\nafter hours: rust systems tools, built from scratch.",
   },
 
