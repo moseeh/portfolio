@@ -1,221 +1,280 @@
-// Portfolio Data Configuration
-const portfolioData = {
-  personal: {
-    name: "MOSES OTIENO ONYANGO",
-    title: "Full Stack Software Developer",
-    about:
-      "Full-stack software developer with expertise in Go, Rust, and JavaScript, specializing in scalable web applications and systems programming. Proven track record of delivering high-performance solutions across diverse technology stacks, from real-time applications to algorithmic challenges. Experienced in modern development practices including API design, database optimization, and cloud deployment. Committed to writing clean, maintainable code and staying current with emerging technologies to drive innovation and deliver exceptional user experiences.",
-    location: "KISUMU, KENYA",
-    profileImage: "images/profile.jpg",
+/* All site content lives here. Edit this file to change what the page says; js/main.js renders it and js/scenes.js draws the canvases. */
+window.SITE = {
+  email: "mosesadrian825@gmail.com",
+  github: "github.com/moseeh",
+
+  /* Line under the name: the prefix stays put and the endings type in turn. Keep endings short so the line stays on one row beside the buttons. */
+  tagline: {
+    prefix: "I build",
+    endings: [
+      "Go microservices",
+      "AI features",
+      "web front ends",
+      "Rust tools",
+    ],
   },
 
-  contact: {
-    email: "mosesadrian825@gmail.com",
-    twitter: "mosesotienoo",
-    linkedin: "moses-otieno-7a24b8248",
-    github: "moseeh",
-  },
-
-  primaryStack: [
+  /* Skills: one row per group. `primary` gets the green highlight; `used` names personal or team projects where the skills were used (never work); leave it empty when there is none. */
+  skills: [
     {
-      name: "GO",
-      experience: "3+ years",
-      context: "REST APIs, real-time systems, pathfinding algorithms, database engines",
+      group: "LANGUAGES",
+      items: ["Go", "Rust", "JavaScript / TypeScript", "Python"],
+      primary: "Go",
+      used: "Go in GoDB, Real-Time Forum and Lem-in · Rust in Smart Road and Filler Bot · JavaScript in GraphQL Dash and Real-Time Forum",
     },
     {
-      name: "RUST",
-      experience: "2+ years",
-      context: "Systems programming, simulations, CLI tools, performance-critical applications",
+      group: "BACKEND",
+      items: [
+        "gRPC & Protobuf",
+        "REST",
+        "GraphQL",
+        "WebSockets",
+        "Microservices",
+      ],
+      used: "gRPC and Protobuf in TaskBridge · WebSockets in Real-Time Forum · GraphQL in GraphQL Dash",
     },
     {
-      name: "JAVASCRIPT",
-      experience: "2.5+ years",
-      context: "SPAs, interactive UIs, DOM manipulation, full-stack web development",
+      group: "FRONTEND",
+      items: ["Vue", "React / Next.js"],
+      used: "React and Next.js in HomeSlice, a team project",
+    },
+    {
+      group: "DATA",
+      items: ["PostgreSQL", "SQLite", "MySQL", "Redis"],
+      used: "SQLite in Real-Time Forum",
+    },
+    {
+      group: "AI",
+      items: ["AI agents", "Ollama", "MCP"],
+      used: "",
+    },
+    {
+      group: "TOOLS",
+      items: ["Docker", "Git", "Linux", "CI/CD", "Claude Code"],
+      used: "Docker in Real-Time Forum and Filler Bot · Git and Linux in everything",
     },
   ],
 
-  toolkit: [
-    { name: "TYPESCRIPT", experience: "2+ years" },
-    { name: "PYTHON", experience: "2+ years" },
-    { name: "REACT", experience: "2+ years" },
-    { name: "NODE.JS", experience: "2+ years" },
-    { name: "C++", experience: "2+ years" },
-    { name: "SQL", experience: "2+ years" },
-    { name: "DOCKER", experience: "2+ years" },
-    { name: "GIT", experience: "3+ years" },
-    { name: "REST APIS", experience: "2.5+ years" },
-    { name: "UNIX", experience: "3+ years" },
-    { name: "AI", experience: "1.5+ years" },
-    { name: "STATISTICS", experience: "1.5+ years" },
+  /* Experience: newest first. The only place company names appear on the site. `current: true` adds the CURRENT label. Tech only, no client details. */
+  roles: [
+    {
+      from: "06/2026",
+      to: "NOW",
+      current: true,
+      title: "Full Stack Software Engineer",
+      org: "TechBridge Innovation",
+      line: "Go microservices over gRPC, Vue front ends, AI agents.",
+      tags: ["Go", "gRPC", "Protobuf", "Vue", "AI agents"],
+    },
+    {
+      from: "04/2026",
+      to: "09/2026",
+      title: "Backend Software Engineer",
+      org: "Berrijam, via Evarest Technologies",
+      line: "Go and Python services, local LLMs with Ollama, MCP.",
+      tags: ["Go", "Python", "Ollama", "MCP"],
+    },
+    {
+      from: "10/2023",
+      to: "03/2026",
+      title: "Software Developer",
+      org: "Zone01 Kisumu",
+      line: "Go, Rust and JavaScript: real-time services, REST, WebSockets, gRPC.",
+      tags: ["Go", "Rust", "JavaScript", "WebSockets", "SQLite"],
+    },
   ],
 
+  /* Projects: `scene` picks the canvas animation in js/scenes.js, `live` marks a demo link */
   projects: [
     {
-      title: "Autonomous Traffic Simulation",
-      description:
-        "A real-time autonomous vehicle traffic simulation built in Rust using SDL2. Implements intelligent intersection management without traffic lights, featuring collision avoidance and optimized traffic flow algorithms.",
-      githubUrl: "https://github.com/moseeh/smart-road",
-      liveUrl: null,
-      icon: "🚗",
-      technologies: ["Rust", "SDL2", "Algorithms", "Simulation"],
-      featured: true,
+      scene: "road",
+      title: "Smart Road",
+      lang: "RUST",
+      line: "Self-driving cars cross an intersection with no traffic lights.",
+      url: "https://github.com/moseeh/smart-road",
     },
     {
-      title: "GraphQL Profile Dashboard",
-      description:
-        "A personalized student dashboard that fetches and visualizes Zone01 profile data using GraphQL API. Features JWT authentication, interactive SVG graphs for XP tracking, project grades, audit statistics, and skills progression visualization.",
-      githubUrl: "https://github.com/moseeh/graphql",
-      liveUrl: "https://moseeh.github.io/graphql/",
-      icon: "📊",
-      technologies: ["GraphQL", "JavaScript", "JWT", "Data Visualization"],
-      featured: true,
-    },
-    {
+      scene: "forum",
       title: "Real-Time Forum",
-      description:
-        "A full-stack real-time forum application with WebSocket support for instant messaging. Features user authentication, session management, and live updates without page refreshes.",
-      githubUrl: "https://github.com/moseeh/real-time-forum",
-      liveUrl: null,
-      icon: "💬",
-      technologies: ["Go", "WebSockets", "SQLite", "JavaScript"],
-      featured: true,
+      lang: "GO",
+      line: "WebSocket chat and live threads, no refreshes.",
+      url: "https://github.com/moseeh/real-time-forum",
     },
     {
-      title: "Filler - AI Strategy Game",
-      description:
-        "An algorithmic strategy game where an AI bot competes to place pieces on a board efficiently. Implements heat map algorithms, pathfinding, and competitive AI logic to outmaneuver opponents by maximizing board coverage.",
-      githubUrl: "https://github.com/moseeh/filler",
-      liveUrl: null,
-      icon: "🎮",
-      technologies: ["Go", "Algorithms", "AI", "Game Theory", "Strategy"],
-      featured: false,
+      scene: "db",
+      title: "GoDB",
+      lang: "GO",
+      line: "In-memory SQL-style database: indexes, joins, REPL and web UI.",
+      url: "https://github.com/moseeh/godb",
     },
     {
-      title: "GoDB - Lightweight Go Database",
-      description:
-        "A simple and efficient key-value database written in Go, designed for high-performance local storage. Supports basic CRUD operations, in-memory caching, and persistent file storage, making it suitable for lightweight applications and prototyping.",
-      githubUrl: "https://github.com/moseeh/godb",
-      liveUrl: null,
-      icon: "🗄️",
-      technologies: [
-        "Go",
-        "Database",
-        "CRUD",
-        "Persistence",
-        "In-Memory Storage",
-      ],
-      featured: true,
+      scene: "filler",
+      title: "Filler Bot",
+      lang: "RUST",
+      line: "An AI that fights for territory with heat maps.",
+      url: "https://github.com/moseeh/filler",
     },
     {
-      title: "Lem-in - Ant Colony Pathfinding",
-      description:
-        "An algorithm that finds the optimal paths for ants to traverse from start to end in a colony. Implements graph theory and pathfinding algorithms to minimize total turns.",
-      githubUrl: "https://github.com/moseeh/Go-Projects/tree/main/lem-in",
-      liveUrl: null,
-      icon: "🐜",
-      technologies: ["Go", "Graph Theory", "BFS/DFS", "Optimization"],
-      featured: false,
+      scene: "ants",
+      title: "Lem-in",
+      lang: "GO",
+      line: "Ants through a graph in the fewest possible turns.",
+      url: "https://github.com/moseeh/Go-Projects/tree/main/lem-in",
+    },
+    {
+      scene: "graph",
+      title: "GraphQL Dash",
+      lang: "JS",
+      line: "Student progress stats from a GraphQL API as hand-drawn SVG charts.",
+      url: "https://moseeh.github.io/graphql/",
+      live: true,
     },
   ],
 
-  articles: [
+  /* Writing: dev.to articles, newest first */
+  posts: [
     {
-      title: "Building Modern SPAs with Vanilla JavaScript: A Beginner's Guide",
-      synopsis:
-        "Building Single Page Applications (SPAs) provide that smooth user experience by dynamically updating the page without requiring a full reload.",
-      readTime: "3 min read",
-      publishedDate: "2025-2-18",
-      url: "https://dev.to/moseeh_52/building-modern-spas-with-vanilla-javascript-a-beginners-guide-9a3",
-      tags: ["JS", "HTML", "Programming", "CSS", "DOM Manipulation"],
-    },
-    {
-      title:
-        "Understanding os.Stat() vs os.Lstat() in Go: File and Symlink Handling ",
-      synopsis:
-        "Key Differences between the two functions and when to use each one.",
-      readTime: "4 min read",
-      publishedDate: "2024-10-07",
-      url: "https://dev.to/moseeh_52/understanding-osstat-vs-oslstat-in-go-file-and-symlink-handling-3p5d",
-      tags: ["Go", "Linux", "Ubuntu", "Programming"],
-    },
-    {
+      date: "2025-10-31",
       title: "Two Paths to Safety: How Go and Rust Made Opposite Bets",
-      synopsis:
-        "Go trusts developers with simplicity. Rust trusts the compiler with guarantees. A deep dive into why two modern languages solve the same problem in opposite ways.",
-      readTime: "8 min read",
-      publishedDate: "2025-10-31",
       url: "https://dev.to/moseeh_52/two-paths-to-safety-how-go-and-rust-made-opposite-bets-2980",
-      tags: ["Go", "Rust", "Programming Languages", "Software Engineering"],
+      minutes: 6,
     },
     {
-      title:
-        "Efficient File Reading in Go: Mastering bufio.NewScanner vs os.ReadFile",
-      synopsis: "Perfomance, memory usage, and use cases for each method.",
-      readTime: "4 min read",
-      publishedDate: "2024-05-16",
-      url: "https://dev.to/moseeh_52/efficient-file-reading-in-go-mastering-bufionewscanner-vs-osreadfile-4h05",
-      tags: ["Go", "File Reading"],
-    },
-    {
-      title: "Getting Started with Electron: A Guide To Building Desktop Apps ",
-      synopsis:
-        "Exploring how to build cross-platform desktop applications using Electron.",
-      readTime: "9 min read",
-      publishedDate: "2025-06-14",
-      url: "https://dev.to/moseeh_52/getting-started-with-electron-a-guide-to-building-desktop-apps-5cm6",
-      tags: ["Electron", "JavaScript", "Desktop Apps"],
-    },
-    {
-      title: "Getting Started with Clap: A Beginner's Guide to Rust CLI Apps ",
-      synopsis:
-        "Exploring how to build command line applications using Rust and Clap.",
-      readTime: "3 min read",
-      publishedDate: "2025-06-20",
+      date: "2025-06-20",
+      title: "Getting Started with Clap: Rust CLI Apps",
       url: "https://dev.to/moseeh_52/getting-started-with-clap-a-beginners-guide-to-rust-cli-apps-1n3f",
-      tags: ["Rust", "Clap", "CLI Apps"],
+      minutes: 3,
+    },
+    {
+      date: "2025-06-14",
+      title: "Getting Started with Electron",
+      url: "https://dev.to/moseeh_52/getting-started-with-electron-a-guide-to-building-desktop-apps-5cm6",
+      minutes: 9,
+    },
+    {
+      date: "2025-02-18",
+      title: "Building Modern SPAs with Vanilla JavaScript",
+      url: "https://dev.to/moseeh_52/building-modern-spas-with-vanilla-javascript-a-beginners-guide-9a3",
+      minutes: 3,
+    },
+    {
+      date: "2024-10-07",
+      title: "os.Stat() vs os.Lstat() in Go",
+      url: "https://dev.to/moseeh_52/understanding-osstat-vs-oslstat-in-go-file-and-symlink-handling-3p5d",
+      minutes: 4,
+    },
+    {
+      date: "2024-05-16",
+      title: "bufio.Scanner vs os.ReadFile in Go",
+      url: "https://dev.to/moseeh_52/efficient-file-reading-in-go-mastering-bufionewscanner-vs-osreadfile-4h05",
+      minutes: 4,
     },
   ],
 
-  social: [
-    {
-      name: "Email",
-      icon: "fas fa-envelope",
-      url: "mailto:mosesadrian825@gmail.com",
-    },
-    {
-      name: "LinkedIn",
-      icon: "fab fa-linkedin",
-      url: "https://linkedin.com/in/moses-otieno-7a24b8248",
-    },
-    {
-      name: "Dev.to",
-      icon: "fab fa-dev",
-      url: "https://dev.to/moseeh_52",
-    },
-    {
-      name: "GitHub",
-      icon: "fab fa-github",
-      url: "https://github.com/moseeh",
-    },
-    {
-      name: "Twitter",
-      icon: "fab fa-twitter",
-      url: "https://twitter.com/mosesotienoo",
-    },
-  ],
+  /* Mini terminal replies; experience, stack, projects and contact are built from the data above */
+  terminal: {
+    whoami:
+      "moses otieno onyango. full-stack engineer, go first. nairobi, kenya. leaning hard into applied ai.",
+    now: "full-time: go microservices over grpc, vue on top, ai agents inside.\nafter hours: rust systems tools, built from scratch.",
+  },
 
-  // Typewriter titles for hero section
-  typewriterTitles: [
-    "FULL-STACK SOFTWARE DEVELOPER",
-    "GOLANG ENTHUSIAST",
-    "PROBLEM SOLVER",
-    "CODE CRAFTSMAN",
-    "SYSTEMS PROGRAMMER",
-    "RUSTACEAN",
-  ],
+  /* How an AI agent works. Node positions are fractions of the canvas: h for wide screens, v for narrow. */
+  trace: {
+    nodes: {
+      user: { label: "USER", sub: "browser", h: [0.07, 0.5], v: [0.5, 0.08] },
+      gateway: {
+        label: "GATEWAY",
+        sub: "go · http",
+        h: [0.27, 0.5],
+        v: [0.5, 0.29],
+      },
+      agent: {
+        label: "AGENT",
+        sub: "go · planner",
+        h: [0.5, 0.5],
+        v: [0.5, 0.52],
+        agent: true,
+      },
+      search: {
+        label: "SEARCH",
+        sub: "grpc · tool",
+        h: [0.76, 0.17],
+        v: [0.17, 0.84],
+      },
+      data: {
+        label: "ORDERS",
+        sub: "grpc · tool",
+        h: [0.76, 0.5],
+        v: [0.5, 0.84],
+      },
+      llm: { label: "MODEL", sub: "llm", h: [0.76, 0.83], v: [0.83, 0.84] },
+    },
+    edges: [
+      ["user", "gateway"],
+      ["gateway", "agent"],
+      ["agent", "search"],
+      ["agent", "data"],
+      ["agent", "llm"],
+    ],
+    /* Each step moves a packet from a to b; color is "green" or "orange"; t overrides the 900ms duration */
+    steps: [
+      {
+        a: "user",
+        b: "gateway",
+        color: "green",
+        log: "POST /ask  <i>“where is order 1042?”</i>",
+      },
+      {
+        a: "gateway",
+        b: "agent",
+        color: "green",
+        log: "gRPC  Agent.Run(ctx, req)",
+      },
+      {
+        a: "agent",
+        b: "agent",
+        color: "orange",
+        log: "plan  → search the docs, then fetch the order",
+        t: 1100,
+      },
+      {
+        a: "agent",
+        b: "search",
+        color: "orange",
+        log: 'tool  Search.Query("order status")',
+      },
+      { a: "search", b: "agent", color: "green", log: "      ← 3 passages" },
+      {
+        a: "agent",
+        b: "data",
+        color: "orange",
+        log: "tool  Orders.Get(id: 1042)",
+      },
+      { a: "data", b: "agent", color: "green", log: "      ← status: shipped" },
+      {
+        a: "agent",
+        b: "llm",
+        color: "orange",
+        log: "llm   Generate(grounded on 2 sources)",
+      },
+      {
+        a: "llm",
+        b: "agent",
+        color: "green",
+        log: "      ← answer + citations",
+      },
+      {
+        a: "agent",
+        b: "gateway",
+        color: "green",
+        log: "gRPC  stream tokens ↑",
+      },
+      {
+        a: "gateway",
+        b: "user",
+        color: "green",
+        log: "200   <i>“Shipped yesterday, arriving Friday.”</i>",
+      },
+    ],
+  },
 };
-
-// Export for use in other files
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = portfolioData;
-}
