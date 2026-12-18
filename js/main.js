@@ -8,12 +8,29 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- render content ---------- */
-  var half = SITE.marquee
-    .map(function (w) {
-      return "<span>" + w + "</span><i>✦</i>";
+  document.getElementById("skillList").innerHTML = SITE.skills
+    .map(function (g) {
+      return (
+        '<div class="srow"><dt>' +
+        g.group +
+        '</dt><dd><div class="chips">' +
+        g.items
+          .map(function (s) {
+            return (
+              '<span class="chip' +
+              (s === g.primary ? " main" : "") +
+              '">' +
+              s +
+              "</span>"
+            );
+          })
+          .join("") +
+        '</div><p class="used"><b>↳</b> ' +
+        g.used +
+        "</p></dd></div>"
+      );
     })
     .join("");
-  document.getElementById("track").innerHTML = half + half;
 
   var grid = document.getElementById("grid");
   SITE.projects.forEach(function (p) {
@@ -371,7 +388,13 @@
       return SITE.terminal.now;
     },
     stack: function () {
-      return SITE.terminal.stack;
+      return SITE.skills
+        .map(function (g) {
+          return (
+            g.group.toLowerCase() + ": " + g.items.join(", ").toLowerCase()
+          );
+        })
+        .join("\n");
     },
     experience: function () {
       return SITE.roles

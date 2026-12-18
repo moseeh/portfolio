@@ -52,13 +52,6 @@ nav a:hover { opacity: 1; color: var(--green); }
 .btn.solid { background: var(--green); color: var(--bg); }
 .btn.solid:hover { background: var(--text); border-color: var(--text); }
 
-/* Marquee */
-.marquee { border-bottom: 1px solid var(--line); overflow: hidden; padding: 18px 0; }
-.track { display: flex; gap: 40px; width: max-content; animation: slide 38s linear infinite; font-size: clamp(28px, 4vw, 52px); font-weight: 800; text-transform: uppercase; letter-spacing: -.03em; white-space: nowrap; }
-.track span:nth-of-type(odd) { color: transparent; -webkit-text-stroke: 1px var(--muted); }
-.track i { font-style: normal; color: var(--orange); }
-@keyframes slide { to { transform: translateX(-50%); } }
-
 /* Section heads */
 .sec { padding: 96px 0; border-bottom: 1px solid var(--line); }
 .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 44px; flex-wrap: wrap; }
@@ -119,6 +112,19 @@ nav a:hover { opacity: 1; color: var(--green); }
 .socials { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 48px; font-size: 14px; }
 .socials a { text-decoration: none; color: var(--muted); }
 .socials a:hover { color: var(--green); }
+
+/* Skills */
+.skills { margin: 0; border-top: 1px solid var(--line); }
+.srow { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px 32px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.srow dt { color: var(--green); font-size: 13px; font-weight: 700; letter-spacing: .08em; padding-top: 7px; }
+.srow dd { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.srow .chips { margin-top: 0; }
+.srow .chip { font-size: 14px; padding: 6px 12px; color: var(--text); }
+.srow .chip.main { border-color: var(--green); color: var(--green); }
+.srow:hover .chip { border-color: var(--muted); }
+.srow:hover .chip.main { border-color: var(--green); }
+.srow .used { color: var(--muted); font-size: 13px; }
+.srow .used b { color: var(--orange); font-weight: 400; }
 
 /* Experience: career as a git log */
 .log { list-style: none; margin: 0; padding: 0; position: relative; border-top: 1px solid var(--line); }
@@ -196,6 +202,8 @@ footer b { color: var(--green); font-weight: 400; }
   .post { grid-template-columns: 1fr auto; gap: 4px 16px; }
   .post .d { grid-column: 1 / -1; }
   .post .rt { display: none; }
+  .srow { grid-template-columns: 1fr; gap: 10px; padding: 20px 0; }
+  .srow dt { padding-top: 0; }
   .commit { grid-template-columns: 20px minmax(0, 1fr); gap: 16px; }
   .log::before { left: 9px; }
   .commit .node { margin-left: 2px; }
@@ -206,6 +214,6 @@ footer b { color: var(--green); font-weight: 400; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .track, .caret, .now .when b, .commit.current .node { animation: none; }
+  .caret, .now .when b, .commit.current .node { animation: none; }
   .commit.rise { opacity: 1; transform: none; transition: none; }
 }

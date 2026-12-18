@@ -4,23 +4,52 @@ window.SITE = {
   github: "github.com/moseeh",
 
   /* Line under the name; with more than one entry it types through them in turn */
-  taglines: ["full-stack engineer building Go services and AI features"],
+  taglines: [
+    "full-stack engineer building Go services and AI features",
+    "backend services in Go, gRPC and Protobuf",
+    "front ends in Vue",
+    "side projects in Rust",
+  ],
 
-  /* Scrolling strip under the hero */
-  marquee: [
-    "GO",
-    "gRPC",
-    "AI AGENTS",
-    "RUST",
-    "VUE",
-    "PROTOBUF",
-    "PYTHON",
-    "OLLAMA",
-    "MCP",
-    "TYPESCRIPT",
-    "MICROSERVICES",
-    "WEBSOCKETS",
-    "SYSTEMS",
+  /* Skills: one row per group. `primary` gets the green highlight; `used` says where each skill was actually used, so only list places that are true. */
+  skills: [
+    {
+      group: "LANGUAGES",
+      items: ["Go", "Rust", "JavaScript / TypeScript", "Python"],
+      primary: "Go",
+      used: "Go in all three roles, GoDB, Real-Time Forum and Lem-in · Rust in Smart Road and Filler Bot · JavaScript in GraphQL Dash and Real-Time Forum · Python at Berrijam",
+    },
+    {
+      group: "BACKEND",
+      items: [
+        "gRPC & Protobuf",
+        "REST",
+        "GraphQL",
+        "WebSockets",
+        "Microservices",
+      ],
+      used: "gRPC and microservices at TechBridge · REST at Berrijam and Zone01 · WebSockets in Real-Time Forum · GraphQL in GraphQL Dash",
+    },
+    {
+      group: "FRONTEND",
+      items: ["Vue", "React / Next.js"],
+      used: "Vue at TechBridge · React and Next.js in HomeSlice, a team project",
+    },
+    {
+      group: "DATA",
+      items: ["PostgreSQL", "SQLite", "MySQL", "Redis"],
+      used: "SQLite in Real-Time Forum",
+    },
+    {
+      group: "AI",
+      items: ["AI agents", "Ollama", "MCP"],
+      used: "AI agents at TechBridge · Ollama and MCP at Berrijam",
+    },
+    {
+      group: "TOOLS",
+      items: ["Docker", "Git", "Linux", "CI/CD"],
+      used: "Docker in Real-Time Forum and Filler Bot · Git and Linux in everything",
+    },
   ],
 
   /* Experience: newest first. `current: true` adds the CURRENT label. Tech only, no client details. */
@@ -139,13 +168,11 @@ window.SITE = {
     },
   ],
 
-  /* Mini terminal replies; experience, projects and contact are built from the data above */
+  /* Mini terminal replies; experience, stack, projects and contact are built from the data above */
   terminal: {
     whoami:
       "moses otieno onyango. full-stack engineer, go first. kisumu, kenya. leaning hard into applied ai.",
     now: "full-time: go microservices over grpc, vue on top, ai agents inside.\nafter hours: rust systems tools, built from scratch.",
-    stack:
-      "go · grpc · protobuf · vue · rust · python · typescript · ollama · mcp · sqlite · postgresql · docker · linux",
   },
 
   /* How an AI agent works. Node positions are fractions of the canvas: h for wide screens, v for narrow. */
