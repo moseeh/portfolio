@@ -136,25 +136,40 @@
   setInterval(tick, 20000);
 
   /* ---------- name scramble (rests on the real name) ---------- */
-  var glyphs = "!<>-_\\/[]{}=+*^?#01";
+  /* Stepped by a 40ms timer and timed by the clock, not by repaints, so a slow or throttled browser cannot leave it stuck: each letter settles 60ms after the one before and the whole name within 600ms. It settles at once if the timer stalls for more than 250ms, and a separate timer forces the real name after 1s regardless. */
+  var glyphs = "!<>-_\\/[]{}=+*^?#01",
+    SCRAMBLE_MS = 600,
+    SCRAMBLE_MAX_MS = 1000;
   function scramble(node) {
     var final = node.getAttribute("data-scramble"),
-      frame = 0,
-      total = 26;
-    (function step() {
+      start = performance.now(),
+      prev = start,
+      tick;
+    function finish() {
+      clearInterval(tick);
+      clearTimeout(guard);
+      node.textContent = final;
+    }
+    var guard = setTimeout(finish, SCRAMBLE_MAX_MS);
+    function step() {
+      var now = performance.now(),
+        t = now - start;
+      if (t >= SCRAMBLE_MS || now - prev > 250) return finish();
+      prev = now;
       var out = "";
       for (var i = 0; i < final.length; i++) {
         out +=
-          frame > i * 3 + 8
+          t > 150 + i * 60
             ? final[i]
             : glyphs[(Math.random() * glyphs.length) | 0];
       }
       node.textContent = out;
-      if (frame++ < total) requestAnimationFrame(step);
-      else node.textContent = final;
-    })();
+    }
+    step();
+    tick = setInterval(step, 40);
   }
-  if (!REDUCE)
+  /* Skipped when the page opens in a background tab, so the name is already settled when the visitor switches to it */
+  if (!REDUCE && !document.hidden)
     document.querySelectorAll("[data-scramble]").forEach(function (n, i) {
       setTimeout(function () {
         scramble(n);
