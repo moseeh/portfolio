@@ -27,13 +27,13 @@
       (p.lang === "RUST" ? " rs" : "") +
       '">' +
       p.lang +
-      "</span><span>" +
-      (p.live ? "LIVE" : "SOURCE") +
-      " ↗</span></div><h3>" +
+      "</span></div><h3>" +
       p.title +
       "</h3><p>" +
       p.line +
-      '</p><span class="go">→ open</span></div>';
+      '</p><span class="go">' +
+      (p.live ? "VIEW LIVE" : "VIEW CODE") +
+      " →</span></div>";
     grid.appendChild(a);
   });
 
@@ -44,14 +44,12 @@
         '<li class="commit' +
         (r.current ? " current" : "") +
         '"><span class="node" aria-hidden="true"></span><div class="body">' +
-        '<div class="line1"><span class="hash">' +
-        r.hash +
-        '</span><span class="when">' +
+        '<div class="line1"><span class="when">' +
         r.from +
         " → " +
         r.to +
         "</span>" +
-        (r.current ? '<span class="ref">HEAD -&gt; main</span>' : "") +
+        (r.current ? '<span class="ref">CURRENT</span>' : "") +
         "</div>" +
         "<h3>" +
         r.title +
@@ -166,7 +164,7 @@
   /* ---------- rolling tagline ---------- */
   var lines = SITE.taglines;
   var roll = document.getElementById("roll");
-  if (!REDUCE) {
+  if (!REDUCE && lines.length > 1) {
     var li = 0,
       ci = lines[0].length,
       del = true;
@@ -364,17 +362,14 @@
       return SITE.roles
         .map(function (r) {
           return (
-            '<span class="o">' +
-            r.hash +
-            "</span> " +
-            (r.current ? '<span class="c">(HEAD -&gt; main)</span> ' : "") +
             r.from +
             " → " +
             r.to +
             "  " +
             r.title.toLowerCase() +
             " @ " +
-            r.org.toLowerCase()
+            r.org.toLowerCase() +
+            (r.current ? ' <span class="c">(current)</span>' : "")
           );
         })
         .join("\n");

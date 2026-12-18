@@ -3,13 +3,8 @@ window.SITE = {
   email: "mosesadrian825@gmail.com",
   github: "github.com/moseeh",
 
-  /* Rolling line under the name */
-  taglines: [
-    "go engineer building ai agents",
-    "grpc microservices, all day",
-    "rustacean on weekends",
-    "currently: wiring agents into go services",
-  ],
+  /* Line under the name; with more than one entry it types through them in turn */
+  taglines: ["full-stack engineer building Go services and AI features"],
 
   /* Scrolling strip under the hero */
   marquee: [
@@ -28,10 +23,9 @@ window.SITE = {
     "SYSTEMS",
   ],
 
-  /* Shipped it: newest first. `current: true` adds the HEAD -> main label. Tech only, no client details. */
+  /* Experience: newest first. `current: true` adds the CURRENT label. Tech only, no client details. */
   roles: [
     {
-      hash: "a91f3c2",
       from: "06/2026",
       to: "NOW",
       current: true,
@@ -41,7 +35,6 @@ window.SITE = {
       tags: ["Go", "gRPC", "Protobuf", "Vue", "AI agents"],
     },
     {
-      hash: "7c04e9b",
       from: "04/2026",
       to: "09/2026",
       title: "Backend Software Engineer",
@@ -50,7 +43,6 @@ window.SITE = {
       tags: ["Go", "Python", "Ollama", "MCP"],
     },
     {
-      hash: "3e8d51a",
       from: "10/2023",
       to: "03/2026",
       title: "Software Developer",
@@ -60,7 +52,7 @@ window.SITE = {
     },
   ],
 
-  /* Built it: `scene` picks the canvas animation in js/scenes.js, `live` marks a demo link */
+  /* Projects: `scene` picks the canvas animation in js/scenes.js, `live` marks a demo link */
   projects: [
     {
       scene: "road",
@@ -107,7 +99,7 @@ window.SITE = {
     },
   ],
 
-  /* Wrote it: dev.to articles, newest first */
+  /* Writing: dev.to articles, newest first */
   posts: [
     {
       date: "2025-10-31",
@@ -156,7 +148,7 @@ window.SITE = {
       "go · grpc · protobuf · vue · rust · python · typescript · ollama · mcp · sqlite · postgresql · docker · linux",
   },
 
-  /* One request, traced. Node positions are fractions of the canvas: h for wide screens, v for narrow. */
+  /* How an AI agent works. Node positions are fractions of the canvas: h for wide screens, v for narrow. */
   trace: {
     nodes: {
       user: { label: "USER", sub: "browser", h: [0.07, 0.5], v: [0.5, 0.08] },
