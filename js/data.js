@@ -3,13 +3,16 @@ window.SITE = {
   email: "mosesadrian825@gmail.com",
   github: "github.com/moseeh",
 
-  /* Line under the name; with more than one entry it types through them in turn */
-  taglines: [
-    "full-stack engineer building Go services and AI features",
-    "backend services in Go, gRPC and Protobuf",
-    "front ends in Vue",
-    "side projects in Rust",
-  ],
+  /* Line under the name: the prefix stays put and the endings type in turn. Keep endings short so the line stays on one row beside the buttons. */
+  tagline: {
+    prefix: "I build",
+    endings: [
+      "Go microservices",
+      "AI features",
+      "web front ends",
+      "Rust tools",
+    ],
+  },
 
   /* Skills: one row per group. `primary` gets the green highlight; `used` says where each skill was actually used, so only list places that are true. */
   skills: [

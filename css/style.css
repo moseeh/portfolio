@@ -40,8 +40,12 @@ nav a:hover { opacity: 1; color: var(--green); }
 .name { font-size: clamp(56px, 13.5vw, 196px); font-weight: 800; line-height: .86; letter-spacing: -.055em; text-transform: uppercase; }
 .name .l2 { display: block; color: transparent; -webkit-text-stroke: 2px var(--green); }
 .name .dot { color: var(--orange); -webkit-text-stroke: 0; }
-.tagline { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
-.prompt { font-size: clamp(18px, 2.4vw, 28px); font-weight: 500; }
+.tagline { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+.prompt { font-size: clamp(18px, 2.4vw, 28px); font-weight: 500; white-space: nowrap; }
+/* The rotating ending sits on top of a hidden copy of the longest ending, so the line keeps one width and the buttons never move */
+.prompt .slot { display: inline-grid; }
+.prompt .live, .prompt .ghost { grid-area: 1 / 1; }
+.prompt .ghost { visibility: hidden; }
 .prompt .p { color: var(--green); }
 .prompt #roll { color: var(--text); }
 .caret { display: inline-block; width: .55em; height: 1.05em; background: var(--green); vertical-align: -0.15em; margin-left: 4px; animation: blink 1s steps(1) infinite; }

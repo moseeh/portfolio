@@ -194,8 +194,16 @@
     });
 
   /* ---------- rolling tagline ---------- */
-  var lines = SITE.taglines;
+  var lines = SITE.tagline.endings;
   var roll = document.getElementById("roll");
+  document.getElementById("rollPrefix").textContent = SITE.tagline.prefix;
+  roll.textContent = lines[0];
+  document.getElementById("rollGhost").textContent = lines.reduce(function (
+    a,
+    b,
+  ) {
+    return b.length > a.length ? b : a;
+  }, "");
   if (!REDUCE && lines.length > 1) {
     var li = 0,
       ci = lines[0].length,
