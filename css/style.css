@@ -65,13 +65,14 @@ nav a:hover { opacity: 1; color: var(--green); }
 .head .cmd b { color: var(--green); font-weight: 400; }
 
 /* Now */
-.now { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.now article { background: var(--bg); padding: 36px; display: flex; flex-direction: column; gap: 18px; min-height: 280px; position: relative; overflow: hidden; }
+.intro { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; color: var(--muted); margin: 0 0 36px; }
+.now { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.now article { background: var(--bg); padding: 36px; display: flex; flex-direction: column; gap: 18px; min-height: 260px; position: relative; overflow: hidden; }
 .now .when { font-size: 12px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
 .now .when b { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); animation: pulse 1.6s ease-in-out infinite; }
 .now article:nth-child(2) .when b { background: var(--orange); box-shadow: 0 0 12px var(--orange); }
 @keyframes pulse { 50% { opacity: .35; } }
-.now h3 { font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
+.now h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
 .now h3 em { font-style: normal; color: var(--green); }
 .now article:nth-child(2) h3 em { color: var(--orange); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
@@ -175,6 +176,7 @@ nav a:hover { opacity: 1; color: var(--green); }
   75% { clip-path: inset(0 0 80% 0); transform: translateX(5px); }
   100% { clip-path: inset(0); transform: none; }
 }
+@media (max-width: 980px) { .now { grid-template-columns: 1fr; } .now article { min-height: 0; } }
 @media (max-width: 860px) { .cgrid { grid-template-columns: 1fr; } .me { max-width: 320px; } }
 
 footer { border-top: 1px solid var(--line); padding: 22px 0 32px; font-size: 12px; color: var(--muted); }
