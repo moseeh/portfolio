@@ -158,7 +158,7 @@ nav a:hover { opacity: 1; color: var(--green); }
 
 /* Contact photo */
 .cgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); gap: 48px; align-items: end; }
-.me { margin: 0; position: relative; border: 1px solid var(--line); background: #000; cursor: crosshair; }
+.me { margin: 0; align-self: center; position: relative; border: 1px solid var(--line); background: #000; cursor: crosshair; }
 .me img { width: 100%; height: auto; display: block; filter: grayscale(1) contrast(1.35) brightness(.85); transition: filter .35s; }
 .me::before { content: ""; position: absolute; inset: 0 0 34px 0; background: var(--green); mix-blend-mode: multiply; transition: opacity .35s; pointer-events: none; }
 .me::after { content: ""; position: absolute; inset: 0 0 34px 0; pointer-events: none; transition: opacity .35s;
