@@ -14,13 +14,13 @@ window.SITE = {
     ],
   },
 
-  /* Skills: one row per group. `primary` gets the green highlight; `used` says where each skill was actually used, so only list places that are true. */
+  /* Skills: one row per group. `primary` gets the green highlight; `used` names personal or team projects where the skills were used (never work); leave it empty when there is none. */
   skills: [
     {
       group: "LANGUAGES",
       items: ["Go", "Rust", "JavaScript / TypeScript", "Python"],
       primary: "Go",
-      used: "Go at work and in GoDB, Real-Time Forum and Lem-in · Rust in Smart Road and Filler Bot · JavaScript in GraphQL Dash and Real-Time Forum · Python at work",
+      used: "Go in GoDB, Real-Time Forum and Lem-in · Rust in Smart Road and Filler Bot · JavaScript in GraphQL Dash and Real-Time Forum",
     },
     {
       group: "BACKEND",
@@ -31,12 +31,12 @@ window.SITE = {
         "WebSockets",
         "Microservices",
       ],
-      used: "gRPC, REST and microservices at work · WebSockets in Real-Time Forum · GraphQL in GraphQL Dash",
+      used: "gRPC and Protobuf in TaskBridge · WebSockets in Real-Time Forum · GraphQL in GraphQL Dash",
     },
     {
       group: "FRONTEND",
       items: ["Vue", "React / Next.js"],
-      used: "Vue at work · React and Next.js in HomeSlice, a team project",
+      used: "React and Next.js in HomeSlice, a team project",
     },
     {
       group: "DATA",
@@ -46,7 +46,7 @@ window.SITE = {
     {
       group: "AI",
       items: ["AI agents", "Ollama", "MCP"],
-      used: "AI agents, Ollama and MCP at work",
+      used: "",
     },
     {
       group: "TOOLS",

@@ -25,9 +25,9 @@
             );
           })
           .join("") +
-        '</div><p class="used"><b>↳</b> ' +
-        g.used +
-        "</p></dd></div>"
+        "</div>" +
+        (g.used ? '<p class="used"><b>↳</b> ' + g.used + "</p>" : "") +
+        "</dd></div>"
       );
     })
     .join("");
