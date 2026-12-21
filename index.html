@@ -28,10 +28,9 @@
   <div class="wrap">
     <a class="logo" href="#top">&lt;MO<span>/</span>&gt;</a>
     <nav aria-label="Sections">
-      <a href="#now">./about</a>
-      <a class="x" href="#skills">./skills</a>
-      <a class="x" href="#experience">./experience</a>
-      <a href="#work">./projects</a>
+      <a href="#skills">./skills</a>
+      <a href="#experience">./experience</a>
+      <a class="x" href="#work">./projects</a>
       <a class="x" href="#writing">./writing</a>
       <a href="#contact">./contact</a>
     </nav>
@@ -60,63 +59,32 @@
     </div>
   </section>
 
-  <section class="sec" id="now">
-    <div class="wrap">
-      <div class="head">
-        <h2>What I <span>do</span></h2>
-        <span class="cmd"><b>$</b> cat what-i-do.txt</span>
-      </div>
-      <p class="intro">I'm a full-stack engineer in Nairobi, Kenya. I mostly write Go, building the backend services the rest of a product depends on, and I write Rust on the side.</p>
-      <div class="now">
-        <article>
-          <span class="when"><b></b>BACKEND SERVICES</span>
-          <h3>Go services that talk over <em>gRPC</em> and REST.</h3>
-          <div class="chips"><span class="chip">Go</span><span class="chip">gRPC</span><span class="chip">Protobuf</span><span class="chip">REST</span></div>
-        </article>
-        <article>
-          <span class="when"><b></b>WEB FRONT ENDS</span>
-          <h3>Interfaces people use, wired to those <em>services</em>.</h3>
-          <div class="chips"><span class="chip">TypeScript</span><span class="chip">Vue</span><span class="chip">React</span></div>
-        </article>
-        <article>
-          <span class="when"><b></b>AI FEATURES</span>
-          <h3><em>AI agents</em> that call tools and work with real data.</h3>
-          <div class="chips"><span class="chip">AI agents</span><span class="chip">MCP</span><span class="chip">Ollama</span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section class="sec" id="skills">
     <div class="wrap">
       <div class="head">
         <h2><span>Skills</span></h2>
-        <span class="cmd"><b>$</b> cat skills.txt</span>
+        <span class="cmd"><b>$</b> tree ~/skills</span>
       </div>
-      <dl class="skills" id="skillList"></dl>
+      <p class="intro">I'm a full-stack engineer in Nairobi, Kenya. I mostly write Go, building the backend services the rest of a product depends on, and I write Rust on the side.</p>
+      <div class="stack">
+        <ul class="tree" id="tree" aria-label="Skills by area"></ul>
+        <aside class="evidence" id="evidence" aria-live="polite">
+          <p class="q" id="evQuery"></p>
+          <ul id="evList"></ul>
+          <p class="none" id="evNone" style="visibility: hidden">No public project yet.</p>
+          <p class="hint">Hover or tap a skill to see where it's used.</p>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <section class="sec" id="experience">
+  <section class="sec split" id="experience">
     <div class="wrap">
       <div class="head">
         <h2><span>Experience</span></h2>
         <span class="cmd"><b>$</b> git log --oneline experience/</span>
       </div>
       <ol class="log" id="log" aria-label="Work experience, newest first"></ol>
-    </div>
-  </section>
-
-  <section class="sec" id="flow">
-    <div class="wrap">
-      <div class="head">
-        <h2>How an AI agent <span>works</span></h2>
-        <span class="cmd"><b>$</b> ./trace-request.sh --step-by-step</span>
-      </div>
-      <div class="flow">
-        <canvas id="flowCanvas" role="img" aria-label="Animated trace: a user request reaches a Go gateway, which hands it to an AI agent over gRPC. The agent calls a search service and a data service, then a model, and the answer streams back to the user."></canvas>
-        <div class="flowlog" id="flowLog" aria-hidden="true"></div>
-      </div>
     </div>
   </section>
 
@@ -130,7 +98,7 @@
     </div>
   </section>
 
-  <section class="sec" id="writing">
+  <section class="sec split" id="writing">
     <div class="wrap">
       <div class="head">
         <h2><span>Writing</span></h2>

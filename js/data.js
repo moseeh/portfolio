@@ -14,19 +14,14 @@ window.SITE = {
     ],
   },
 
-  /* Skills: one row per group. `primary` gets the green highlight; `used` names personal or team projects where the skills were used (never work); leave it empty when there is none. */
-  /* Repos named in the skills lines that are not project cards; project card titles are linked automatically */
-  repos: { TaskBridge: "https://github.com/moseeh/TaskBridge" },
-
-  skills: [
+  /* Skills as a folder list: one folder per area with its skills. A skill links to a repo when its exact name appears in that repo's `uses` list (projects below and moreRepos). */
+  stack: [
     {
-      group: "LANGUAGES",
+      dir: "languages",
       items: ["Go", "Rust", "JavaScript / TypeScript", "Python"],
-      primary: "Go",
-      used: "Go in GoDB, Real-Time Forum and Lem-in · Rust in Smart Road and Filler Bot · JavaScript in GraphQL Dash and Real-Time Forum",
     },
     {
-      group: "BACKEND",
+      dir: "backend",
       items: [
         "gRPC & Protobuf",
         "REST",
@@ -34,27 +29,47 @@ window.SITE = {
         "WebSockets",
         "Microservices",
       ],
-      used: "gRPC and Protobuf in TaskBridge · WebSockets in Real-Time Forum · GraphQL in GraphQL Dash",
+    },
+    { dir: "frontend", items: ["Vue", "React / Next.js"] },
+    { dir: "ai", items: ["AI agents", "MCP", "Ollama"] },
+    {
+      dir: "systems",
+      items: ["Concurrency", "Networking / HTTP", "CLI tools", "Algorithms"],
+    },
+    { dir: "data", items: ["PostgreSQL", "SQLite", "MySQL", "Redis"] },
+    {
+      dir: "cloud",
+      items: ["GCP", "Cloud Run", "Spanner", "Pub/Sub", "Terraform"],
+    },
+    { dir: "tools", items: ["Docker", "Git", "Linux", "CI/CD", "Claude Code"] },
+  ],
+
+  /* Public repos that are not project cards but still back a skill */
+  moreRepos: [
+    {
+      title: "localhost",
+      lang: "RUST",
+      url: "https://github.com/moseeh/localhost",
+      uses: ["Rust", "Networking / HTTP", "Linux", "Git"],
     },
     {
-      group: "FRONTEND",
-      items: ["Vue", "React / Next.js"],
-      used: "React and Next.js in HomeSlice, a team project",
+      title: "wget",
+      lang: "RUST",
+      url: "https://github.com/moseeh/wget",
+      uses: ["Rust", "Concurrency", "Networking / HTTP", "CLI tools", "Git"],
     },
     {
-      group: "DATA",
-      items: ["PostgreSQL", "SQLite", "MySQL", "Redis"],
-      used: "SQLite in Real-Time Forum",
+      title: "TaskBridge",
+      lang: "GO",
+      url: "https://github.com/moseeh/TaskBridge",
+      uses: ["Go", "gRPC & Protobuf", "Git"],
     },
     {
-      group: "AI",
-      items: ["AI agents", "Ollama", "MCP"],
-      used: "",
-    },
-    {
-      group: "TOOLS",
-      items: ["Docker", "Git", "Linux", "CI/CD", "Claude Code"],
-      used: "Docker in Real-Time Forum and Filler Bot · Git and Linux in everything",
+      title: "HomeSlice",
+      lang: "TS",
+      note: "team project",
+      url: "https://github.com/moseeh/homeslice",
+      uses: ["React / Next.js", "JavaScript / TypeScript", "Git"],
     },
   ],
 
@@ -95,6 +110,7 @@ window.SITE = {
       lang: "RUST",
       line: "Self-driving cars cross an intersection with no traffic lights.",
       url: "https://github.com/moseeh/smart-road",
+      uses: ["Rust", "Git", "Linux", "Algorithms"],
     },
     {
       scene: "forum",
@@ -102,6 +118,16 @@ window.SITE = {
       lang: "GO",
       line: "WebSocket chat and live threads, no refreshes.",
       url: "https://github.com/moseeh/real-time-forum",
+      uses: [
+        "Go",
+        "JavaScript / TypeScript",
+        "WebSockets",
+        "SQLite",
+        "Docker",
+        "Git",
+        "Linux",
+        "Networking / HTTP",
+      ],
     },
     {
       scene: "db",
@@ -109,6 +135,7 @@ window.SITE = {
       lang: "GO",
       line: "In-memory SQL-style database: indexes, joins, REPL and web UI.",
       url: "https://github.com/moseeh/godb",
+      uses: ["Go", "REST", "Git", "Linux", "CLI tools"],
     },
     {
       scene: "filler",
@@ -116,6 +143,7 @@ window.SITE = {
       lang: "RUST",
       line: "An AI that fights for territory with heat maps.",
       url: "https://github.com/moseeh/filler",
+      uses: ["Rust", "Docker", "Git", "Linux", "Algorithms"],
     },
     {
       scene: "ants",
@@ -123,6 +151,7 @@ window.SITE = {
       lang: "GO",
       line: "Ants through a graph in the fewest possible turns.",
       url: "https://github.com/moseeh/Go-Projects/tree/main/lem-in",
+      uses: ["Go", "Git", "Linux", "Algorithms"],
     },
     {
       scene: "graph",
@@ -130,6 +159,7 @@ window.SITE = {
       lang: "JS",
       line: "Student progress stats from a GraphQL API as hand-drawn SVG charts.",
       url: "https://moseeh.github.io/graphql/",
+      uses: ["JavaScript / TypeScript", "GraphQL", "Git"],
       live: true,
     },
   ],
@@ -179,105 +209,5 @@ window.SITE = {
     whoami:
       "moses otieno onyango. full-stack engineer, go first. nairobi, kenya. leaning hard into applied ai.",
     now: "full-time: go microservices over grpc, vue on top, ai agents inside.\nafter hours: rust systems tools, built from scratch.",
-  },
-
-  /* How an AI agent works. Node positions are fractions of the canvas: h for wide screens, v for narrow. */
-  trace: {
-    nodes: {
-      user: { label: "USER", sub: "browser", h: [0.07, 0.5], v: [0.5, 0.08] },
-      gateway: {
-        label: "GATEWAY",
-        sub: "go · http",
-        h: [0.27, 0.5],
-        v: [0.5, 0.29],
-      },
-      agent: {
-        label: "AGENT",
-        sub: "go · planner",
-        h: [0.5, 0.5],
-        v: [0.5, 0.52],
-        agent: true,
-      },
-      search: {
-        label: "SEARCH",
-        sub: "grpc · tool",
-        h: [0.76, 0.17],
-        v: [0.17, 0.84],
-      },
-      data: {
-        label: "ORDERS",
-        sub: "grpc · tool",
-        h: [0.76, 0.5],
-        v: [0.5, 0.84],
-      },
-      llm: { label: "MODEL", sub: "llm", h: [0.76, 0.83], v: [0.83, 0.84] },
-    },
-    edges: [
-      ["user", "gateway"],
-      ["gateway", "agent"],
-      ["agent", "search"],
-      ["agent", "data"],
-      ["agent", "llm"],
-    ],
-    /* Each step moves a packet from a to b; color is "green" or "orange"; t overrides the 900ms duration */
-    steps: [
-      {
-        a: "user",
-        b: "gateway",
-        color: "green",
-        log: "POST /ask  <i>“where is order 1042?”</i>",
-      },
-      {
-        a: "gateway",
-        b: "agent",
-        color: "green",
-        log: "gRPC  Agent.Run(ctx, req)",
-      },
-      {
-        a: "agent",
-        b: "agent",
-        color: "orange",
-        log: "plan  → search the docs, then fetch the order",
-        t: 1100,
-      },
-      {
-        a: "agent",
-        b: "search",
-        color: "orange",
-        log: 'tool  Search.Query("order status")',
-      },
-      { a: "search", b: "agent", color: "green", log: "      ← 3 passages" },
-      {
-        a: "agent",
-        b: "data",
-        color: "orange",
-        log: "tool  Orders.Get(id: 1042)",
-      },
-      { a: "data", b: "agent", color: "green", log: "      ← status: shipped" },
-      {
-        a: "agent",
-        b: "llm",
-        color: "orange",
-        log: "llm   Generate(grounded on 2 sources)",
-      },
-      {
-        a: "llm",
-        b: "agent",
-        color: "green",
-        log: "      ← answer + citations",
-      },
-      {
-        a: "agent",
-        b: "gateway",
-        color: "green",
-        log: "gRPC  stream tokens ↑",
-      },
-      {
-        a: "gateway",
-        b: "user",
-        color: "green",
-        log: "200   <i>“Shipped yesterday, arriving Friday.”</i>",
-      },
-    ],
   },
 };

@@ -8,56 +8,132 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- render content ---------- */
-  /* Project and repo names in the skills lines become links to the project */
-  var repoLinks = {};
-  SITE.projects.forEach(function (p) {
-    repoLinks[p.title] = p.url;
-  });
-  Object.keys(SITE.repos).forEach(function (k) {
-    repoLinks[k] = SITE.repos[k];
-  });
-  var repoNames = new RegExp(
-    Object.keys(repoLinks)
-      .sort(function (a, b) {
-        return b.length - a.length;
-      })
-      .map(function (k) {
-        return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      })
-      .join("|"),
-    "g",
-  );
-  function linkRepos(text) {
-    return text.replace(repoNames, function (name) {
-      return '<a href="' + repoLinks[name] + '">' + name + "</a>";
-    });
-  }
+  /* Skills: the folder list on the left, and on the right the repos that use whichever skill is hovered or tapped */
+  var repos = SITE.projects.concat(SITE.moreRepos);
+  var tree = document.getElementById("tree"),
+    evidence = document.getElementById("evidence"),
+    evQuery = document.getElementById("evQuery"),
+    evList = document.getElementById("evList"),
+    evNone = document.getElementById("evNone"),
+    stackBox = evidence.parentElement;
 
-  document.getElementById("skillList").innerHTML = SITE.skills
-    .map(function (g) {
+  tree.innerHTML = SITE.stack
+    .map(function (g, gi) {
+      var last = gi === SITE.stack.length - 1;
       return (
-        '<div class="srow"><dt>' +
-        g.group +
-        '</dt><dd><div class="chips">' +
+        '<li class="node' +
+        (last ? " last" : "") +
+        '"><p class="row"><span class="br">' +
+        (last ? "└── " : "├── ") +
+        '</span><b class="dir">' +
+        g.dir +
+        '/</b></p><div class="chips">' +
         g.items
           .map(function (s) {
             return (
-              '<span class="chip' +
-              (s === g.primary ? " main" : "") +
+              '<button type="button" class="chip" data-skill="' +
+              s +
               '">' +
               s +
-              "</span>"
+              "</button>"
             );
           })
           .join("") +
-        "</div>" +
-        (g.used
-          ? '<p class="used"><b>↳</b> ' + linkRepos(g.used) + "</p>"
-          : "") +
-        "</dd></div>"
+        "</div></li>"
       );
     })
     .join("");
+
+  evList.innerHTML = repos
+    .map(function (r) {
+      return (
+        '<li><a href="' +
+        r.url +
+        '" data-uses="' +
+        r.uses.join("|") +
+        '"><span class="n">' +
+        r.title +
+        (r.note ? " <i>" + r.note + "</i>" : "") +
+        '</span><span class="l">' +
+        r.lang +
+        '</span><span class="go">↗</span></a></li>'
+      );
+    })
+    .join("");
+
+  var chips = tree.querySelectorAll(".chip"),
+    rows = evList.querySelectorAll("a"),
+    pinned = null,
+    narrow = window.matchMedia("(max-width: 860px)");
+
+  function show(skill) {
+    var hits = 0;
+    rows.forEach(function (a) {
+      var on =
+        !skill || a.getAttribute("data-uses").split("|").indexOf(skill) > -1;
+      a.classList.toggle("dim", !on);
+      a.classList.toggle("hit", !!skill && on);
+      if (on) hits++;
+    });
+    chips.forEach(function (c) {
+      c.classList.toggle("on", c.getAttribute("data-skill") === skill);
+    });
+    stackBox.classList.toggle("picking", !!skill);
+    evQuery.innerHTML = skill
+      ? '<span><b>$</b> grep -l "' +
+        skill.split(" / ")[0] +
+        '" *</span><em>' +
+        (hits || "no") +
+        (hits === 1 ? " match" : " matches") +
+        "</em>"
+      : "<span><b>$</b> ls ~/projects</span><em>" +
+        repos.length +
+        " repos</em>";
+    evNone.style.visibility = !skill || hits > 0 ? "hidden" : "visible";
+    /* on phones the list opens right under the tapped skill's folder */
+    var home =
+      skill && narrow.matches
+        ? tree.querySelector('[data-skill="' + skill + '"]').closest(".node")
+        : null;
+    if (home) home.appendChild(evidence);
+    else if (evidence.parentElement !== stackBox)
+      stackBox.appendChild(evidence);
+  }
+
+  chips.forEach(function (c) {
+    var s = c.getAttribute("data-skill");
+    c.addEventListener("mouseenter", function () {
+      if (!pinned && !narrow.matches) show(s);
+    });
+    c.addEventListener("mouseleave", function () {
+      if (!pinned && !narrow.matches) show(null);
+    });
+    c.addEventListener("click", function () {
+      pinned = pinned === s ? null : s;
+      show(pinned);
+    });
+  });
+  /* the other way round: hovering a repo lights up the skills it uses */
+  rows.forEach(function (a) {
+    a.addEventListener("mouseenter", function () {
+      if (pinned) return;
+      var uses = a.getAttribute("data-uses").split("|");
+      chips.forEach(function (c) {
+        c.classList.toggle(
+          "lit",
+          uses.indexOf(c.getAttribute("data-skill")) > -1,
+        );
+      });
+      stackBox.classList.add("tracing");
+    });
+    a.addEventListener("mouseleave", function () {
+      chips.forEach(function (c) {
+        c.classList.remove("lit");
+      });
+      stackBox.classList.remove("tracing");
+    });
+  });
+  show(null);
 
   var grid = document.getElementById("grid");
   SITE.projects.forEach(function (p) {
@@ -267,13 +343,14 @@
     }, 2600);
   }
 
+  /* ---------- links to other sites open in a new tab ---------- */
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  });
+
   /* ---------- canvases ---------- */
   var mesh = SCENES.createMesh(document.getElementById("mesh"));
-  var trace = SCENES.createTrace(
-    document.getElementById("flowCanvas"),
-    document.getElementById("flowLog"),
-    SITE.trace,
-  );
 
   var live = [];
   document.querySelectorAll("canvas[data-scene]").forEach(function (cv) {
@@ -318,29 +395,21 @@
     }
   }
 
-  /* The hero network and the trace strip only draw while on screen */
+  /* The hero network only draws while on screen */
   mesh.init();
   var last = performance.now();
-  var onScreen = { mesh: true, flow: true };
+  var onScreen = { mesh: true };
   if ("IntersectionObserver" in window) {
     var sio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        onScreen[e.target === mesh.el ? "mesh" : "flow"] = e.isIntersecting;
+        onScreen.mesh = e.isIntersecting;
       });
     });
     sio.observe(mesh.el);
-    sio.observe(trace.el);
   }
   function frame(now) {
     var dt = Math.max(0, Math.min(now - last, 60));
     last = now;
-    if (onScreen.flow) {
-      try {
-        trace.draw(dt);
-      } catch (e) {
-        console.error(e);
-      }
-    }
     if (onScreen.mesh) {
       try {
         mesh.draw();
@@ -355,8 +424,6 @@
     requestAnimationFrame(frame);
   }
   if (REDUCE) {
-    trace.draw(0, true);
-    trace.renderLog(0, true);
     mesh.draw();
     live.forEach(function (it) {
       for (var s = 0; s < 60; s++)
@@ -364,8 +431,6 @@
       paint(it, 1400);
     });
   } else {
-    trace.draw(0);
-    trace.renderLog(0);
     live.forEach(function (it) {
       paint(it, 0);
     });
@@ -384,8 +449,6 @@
   window.addEventListener("resize", function () {
     clearTimeout(rz);
     rz = setTimeout(function () {
-      trace.fit();
-      if (REDUCE) trace.draw(0, true);
       mesh.init();
       live.forEach(function (it) {
         it.f = SCENES.fit(it.cv);
@@ -435,11 +498,9 @@
       return SITE.terminal.now;
     },
     stack: function () {
-      return SITE.skills
+      return SITE.stack
         .map(function (g) {
-          return (
-            g.group.toLowerCase() + ": " + g.items.join(", ").toLowerCase()
-          );
+          return g.dir + ": " + g.items.join(", ").toLowerCase();
         })
         .join("\n");
     },

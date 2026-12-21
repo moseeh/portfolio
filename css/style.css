@@ -67,22 +67,20 @@ nav a:hover { opacity: 1; color: var(--green); }
 .head h2 span { color: var(--green); }
 .head .cmd { color: var(--muted); font-size: 13px; }
 .head .cmd b { color: var(--green); font-weight: 400; }
+/* Side title: a smaller title and its command sit in a left column and stay in view while the entries scroll past on the right */
+.split .wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; align-items: start; }
+.split .head { position: sticky; top: 104px; flex-direction: column; align-items: flex-start; gap: 14px; margin: 0; }
+.split .head h2 { font-size: clamp(30px, 3vw, 44px); }
+@media (max-width: 860px) {
+  .split .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .split .head { position: static; }
+}
 
-/* Now */
+/* Skills: intro line, then the folder list on the left and the repo panel on the right */
 .intro { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; color: var(--muted); margin: 0 0 36px; }
-.now { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.now article { background: var(--bg); padding: 36px; display: flex; flex-direction: column; gap: 18px; min-height: 260px; position: relative; overflow: hidden; }
-.now .when { font-size: 12px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
-.now .when b { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); animation: pulse 1.6s ease-in-out infinite; }
-.now article:nth-child(2) .when b { background: var(--orange); box-shadow: 0 0 12px var(--orange); }
 @keyframes pulse { 50% { opacity: .35; } }
-.now h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
-.now h3 em { font-style: normal; color: var(--green); }
-.now article:nth-child(2) h3 em { color: var(--orange); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 .chip { font-size: 12px; border: 1px solid var(--line); padding: 4px 9px; color: var(--muted); }
-.now article:hover .chip { border-color: var(--green); color: var(--text); }
-.now article:nth-child(2):hover .chip { border-color: var(--orange); }
 
 /* Projects */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -123,20 +121,41 @@ nav a:hover { opacity: 1; color: var(--green); }
 .socials .ico { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .socials a:hover { color: var(--green); }
 
-/* Skills */
-.skills { margin: 0; border-top: 1px solid var(--line); }
-.srow { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px 32px; padding: 24px 0; border-bottom: 1px solid var(--line); }
-.srow dt { color: var(--green); font-size: 13px; font-weight: 700; letter-spacing: .08em; padding-top: 7px; }
-.srow dd { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-.srow .chips { margin-top: 0; }
-.srow .chip { font-size: 14px; padding: 6px 12px; color: var(--text); }
-.srow .chip.main { border-color: var(--green); color: var(--green); }
-.srow:hover .chip { border-color: var(--muted); }
-.srow:hover .chip.main { border-color: var(--green); }
-.srow .used { color: var(--muted); font-size: 13px; }
-.srow .used b { color: var(--orange); font-weight: 400; }
-.srow .used a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-.srow .used a:hover { color: var(--green); text-decoration-color: var(--green); }
+/* Skills folder list: one row per folder, its skills beside it; hovering or tapping a skill highlights the repos that use it */
+.stack { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 48px; align-items: start; }
+.tree { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.tree .node { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: center; gap: 0 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.tree .row { display: flex; gap: 10px; margin: 0; font-size: 16px; }
+.tree .br { color: #3a3a3a; }
+.tree .dir { color: var(--green); font-weight: 700; }
+.tree .chips { margin-top: 0; }
+.tree .chip { font: inherit; font-size: 14px; font-weight: 500; padding: 7px 12px; color: var(--text); border-color: #3a3a3a; background: none; cursor: pointer; transition: opacity .2s, border-color .2s, color .2s; }
+.tree .chip:hover, .tree .chip.on, .tree .chip.lit { border-color: var(--green); color: var(--green); }
+.stack.picking .tree .chip:not(.on), .stack.tracing .tree .chip:not(.lit) { opacity: .7; }
+.tree .node > .evidence { grid-column: 1 / -1; }
+
+/* Repo panel: keeps one height whichever skill is picked */
+.evidence { position: sticky; top: 104px; border: 1px solid var(--line); background: #0d0d0d; padding: 18px 20px 16px; }
+.evidence .q { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; color: var(--text); margin: 0 0 12px; }
+.evidence .q span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evidence .q b { color: var(--green); font-weight: 400; }
+.evidence .q em { flex: none; font-style: normal; color: var(--orange); }
+.evidence ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.evidence li a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text); font-size: 14px; transition: opacity .2s, color .2s, padding .2s; }
+.evidence li a i { font-style: normal; color: var(--muted); font-size: 12px; }
+.evidence li a .l, .evidence li a .go { color: var(--muted); font-size: 12px; }
+.evidence li a:hover, .evidence li a.hit, .evidence li a.hit .l, .evidence li a.hit .go { color: var(--green); }
+.evidence li a:hover { padding-left: 6px; }
+.evidence li a.dim { opacity: .7; }
+.evidence .none { color: var(--orange); font-size: 13px; margin: 12px 0 0; }
+.evidence .hint { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+@media (max-width: 860px) {
+  .stack { grid-template-columns: 1fr; gap: 0; }
+  .tree .node { grid-template-columns: 1fr; gap: 12px; }
+  .evidence { position: static; margin-top: 18px; }
+  .tree .node .evidence { margin-top: 4px; }
+  .stack.picking .evidence li a.dim { display: none; }
+}
 
 /* Experience: career as a git log */
 .log { list-style: none; margin: 0; padding: 0; position: relative; border-top: 1px solid var(--line); }
@@ -155,13 +174,6 @@ nav a:hover { opacity: 1; color: var(--green); }
 .commit.rise { opacity: 0; transform: translateY(18px); transition: opacity .5s ease-out, transform .5s ease-out; }
 .commit.rise.in { opacity: 1; transform: none; }
 
-/* Agent trace strip */
-.flow { border: 1px solid var(--line); background: #0c0c0c; position: relative; }
-#flowCanvas { width: 100%; height: 340px; display: block; }
-.flowlog { border-top: 1px solid var(--line); padding: 14px 18px; font-size: 13px; color: var(--muted); min-height: 3.2em; display: flex; flex-direction: column; gap: 2px; }
-.flowlog .cur { color: var(--text); }
-.flowlog .cur::before { content: "▸ "; color: var(--green); }
-.flowlog i { font-style: normal; color: var(--orange); }
 
 /* Contact photo */
 .cgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); gap: 48px; align-items: end; }
@@ -182,7 +194,6 @@ nav a:hover { opacity: 1; color: var(--green); }
   75% { clip-path: inset(0 0 80% 0); transform: translateX(5px); }
   100% { clip-path: inset(0); transform: none; }
 }
-@media (max-width: 980px) { .now { grid-template-columns: 1fr; } .now article { min-height: 0; } }
 @media (max-width: 860px) { .cgrid { grid-template-columns: 1fr; } .me { max-width: 320px; } }
 
 footer { border-top: 1px solid var(--line); padding: 22px 0 32px; font-size: 12px; color: var(--muted); }
@@ -205,7 +216,6 @@ footer b { color: var(--green); font-weight: 400; }
 
 @media (max-width: 980px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .now { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   :root { --pad: 18px; }
@@ -215,18 +225,14 @@ footer b { color: var(--green); font-weight: 400; }
   .post { grid-template-columns: 1fr auto; gap: 4px 16px; }
   .post .d { grid-column: 1 / -1; }
   .post .rt { display: none; }
-  .srow { grid-template-columns: 1fr; gap: 10px; padding: 20px 0; }
-  .srow dt { padding-top: 0; }
   .commit { grid-template-columns: 20px minmax(0, 1fr); gap: 16px; }
   .log::before { left: 9px; }
   .commit .node { margin-left: 2px; }
   .commit h3 .org { display: block; white-space: normal; margin-top: 4px; font-size: .62em; }
-  .now article { padding: 26px; }
   .name .l2 { -webkit-text-stroke-width: 1.5px; }
-  #flowCanvas { height: 460px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .caret, .now .when b, .commit.current .node { animation: none; }
+  .caret, .commit.current .node { animation: none; }
   .commit.rise { opacity: 1; transform: none; transition: none; }
 }
