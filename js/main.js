@@ -343,6 +343,12 @@
     }, 2600);
   }
 
+  /* ---------- links to other sites open in a new tab ---------- */
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  });
+
   /* ---------- canvases ---------- */
   var mesh = SCENES.createMesh(document.getElementById("mesh"));
 
