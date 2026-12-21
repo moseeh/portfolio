@@ -14,19 +14,14 @@ window.SITE = {
     ],
   },
 
-  /* Skills: one row per group. `primary` gets the green highlight; `used` names personal or team projects where the skills were used (never work); leave it empty when there is none. */
-  /* Repos named in the skills lines that are not project cards; project card titles are linked automatically */
-  repos: { TaskBridge: "https://github.com/moseeh/TaskBridge" },
-
-  skills: [
+  /* Skills as a folder list: one folder per area with its skills. A skill links to a repo when its exact name appears in that repo's `uses` list (projects below and moreRepos). */
+  stack: [
     {
-      group: "LANGUAGES",
+      dir: "languages",
       items: ["Go", "Rust", "JavaScript / TypeScript", "Python"],
-      primary: "Go",
-      used: "Go in GoDB, Real-Time Forum and Lem-in · Rust in Smart Road and Filler Bot · JavaScript in GraphQL Dash and Real-Time Forum",
     },
     {
-      group: "BACKEND",
+      dir: "backend",
       items: [
         "gRPC & Protobuf",
         "REST",
@@ -34,27 +29,27 @@ window.SITE = {
         "WebSockets",
         "Microservices",
       ],
-      used: "gRPC and Protobuf in TaskBridge · WebSockets in Real-Time Forum · GraphQL in GraphQL Dash",
+    },
+    { dir: "frontend", items: ["Vue", "React / Next.js"] },
+    { dir: "ai", items: ["AI agents", "MCP", "Ollama"] },
+    { dir: "data", items: ["PostgreSQL", "SQLite", "MySQL", "Redis"] },
+    { dir: "tools", items: ["Docker", "Git", "Linux", "CI/CD", "Claude Code"] },
+  ],
+
+  /* Public repos that are not project cards but still back a skill */
+  moreRepos: [
+    {
+      title: "TaskBridge",
+      lang: "GO",
+      url: "https://github.com/moseeh/TaskBridge",
+      uses: ["Go", "gRPC & Protobuf", "Git"],
     },
     {
-      group: "FRONTEND",
-      items: ["Vue", "React / Next.js"],
-      used: "React and Next.js in HomeSlice, a team project",
-    },
-    {
-      group: "DATA",
-      items: ["PostgreSQL", "SQLite", "MySQL", "Redis"],
-      used: "SQLite in Real-Time Forum",
-    },
-    {
-      group: "AI",
-      items: ["AI agents", "Ollama", "MCP"],
-      used: "",
-    },
-    {
-      group: "TOOLS",
-      items: ["Docker", "Git", "Linux", "CI/CD", "Claude Code"],
-      used: "Docker in Real-Time Forum and Filler Bot · Git and Linux in everything",
+      title: "HomeSlice",
+      lang: "TS",
+      note: "team project",
+      url: "https://github.com/moseeh/homeslice",
+      uses: ["React / Next.js", "JavaScript / TypeScript", "Git"],
     },
   ],
 
@@ -95,6 +90,7 @@ window.SITE = {
       lang: "RUST",
       line: "Self-driving cars cross an intersection with no traffic lights.",
       url: "https://github.com/moseeh/smart-road",
+      uses: ["Rust", "Git", "Linux"],
     },
     {
       scene: "forum",
@@ -102,6 +98,15 @@ window.SITE = {
       lang: "GO",
       line: "WebSocket chat and live threads, no refreshes.",
       url: "https://github.com/moseeh/real-time-forum",
+      uses: [
+        "Go",
+        "JavaScript / TypeScript",
+        "WebSockets",
+        "SQLite",
+        "Docker",
+        "Git",
+        "Linux",
+      ],
     },
     {
       scene: "db",
@@ -109,6 +114,7 @@ window.SITE = {
       lang: "GO",
       line: "In-memory SQL-style database: indexes, joins, REPL and web UI.",
       url: "https://github.com/moseeh/godb",
+      uses: ["Go", "REST", "Git", "Linux"],
     },
     {
       scene: "filler",
@@ -116,6 +122,7 @@ window.SITE = {
       lang: "RUST",
       line: "An AI that fights for territory with heat maps.",
       url: "https://github.com/moseeh/filler",
+      uses: ["Rust", "Docker", "Git", "Linux"],
     },
     {
       scene: "ants",
@@ -123,6 +130,7 @@ window.SITE = {
       lang: "GO",
       line: "Ants through a graph in the fewest possible turns.",
       url: "https://github.com/moseeh/Go-Projects/tree/main/lem-in",
+      uses: ["Go", "Git", "Linux"],
     },
     {
       scene: "graph",
@@ -130,6 +138,7 @@ window.SITE = {
       lang: "JS",
       line: "Student progress stats from a GraphQL API as hand-drawn SVG charts.",
       url: "https://moseeh.github.io/graphql/",
+      uses: ["JavaScript / TypeScript", "GraphQL", "Git"],
       live: true,
     },
   ],
