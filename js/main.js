@@ -8,6 +8,31 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- render content ---------- */
+  /* Project and repo names in the skills lines become links to the project */
+  var repoLinks = {};
+  SITE.projects.forEach(function (p) {
+    repoLinks[p.title] = p.url;
+  });
+  Object.keys(SITE.repos).forEach(function (k) {
+    repoLinks[k] = SITE.repos[k];
+  });
+  var repoNames = new RegExp(
+    Object.keys(repoLinks)
+      .sort(function (a, b) {
+        return b.length - a.length;
+      })
+      .map(function (k) {
+        return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      })
+      .join("|"),
+    "g",
+  );
+  function linkRepos(text) {
+    return text.replace(repoNames, function (name) {
+      return '<a href="' + repoLinks[name] + '">' + name + "</a>";
+    });
+  }
+
   document.getElementById("skillList").innerHTML = SITE.skills
     .map(function (g) {
       return (
@@ -26,7 +51,9 @@
           })
           .join("") +
         "</div>" +
-        (g.used ? '<p class="used"><b>↳</b> ' + g.used + "</p>" : "") +
+        (g.used
+          ? '<p class="used"><b>↳</b> ' + linkRepos(g.used) + "</p>"
+          : "") +
         "</dd></div>"
       );
     })
@@ -117,6 +144,18 @@
       );
     })
     .join("");
+
+  /* ---------- header turns solid once the hero has scrolled away ---------- */
+  var header = document.querySelector("header"),
+    hero = document.querySelector(".hero");
+  function headerState() {
+    header.classList.toggle(
+      "solid",
+      window.scrollY > hero.offsetHeight - header.offsetHeight,
+    );
+  }
+  window.addEventListener("scroll", headerState, { passive: true });
+  headerState();
 
   /* ---------- experience rows rise in on scroll (visible at rest without JS or with reduced motion) ---------- */
   if (!REDUCE && "IntersectionObserver" in window) {

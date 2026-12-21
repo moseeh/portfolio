@@ -15,6 +15,9 @@ window.SITE = {
   },
 
   /* Skills: one row per group. `primary` gets the green highlight; `used` names personal or team projects where the skills were used (never work); leave it empty when there is none. */
+  /* Repos named in the skills lines that are not project cards; project card titles are linked automatically */
+  repos: { TaskBridge: "https://github.com/moseeh/TaskBridge" },
+
   skills: [
     {
       group: "LANGUAGES",

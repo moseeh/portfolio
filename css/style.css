@@ -17,13 +17,17 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 h1, h2, h3 { margin: 0; }
 p { margin: 0; }
-.wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+/* Content column: side padding grows with the screen, and the column stops at 1440px so very wide screens keep a readable width */
+:root { --pad: clamp(18px, 6vw, 120px); }
+.wrap { width: min(100% - 2 * var(--pad), 1440px); margin: 0 auto; }
 
 .scan { position: fixed; inset: 0; pointer-events: none; z-index: 50;
   background: repeating-linear-gradient(to bottom, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); }
 
 /* Header */
-header { position: fixed; top: 0; left: 0; right: 0; z-index: 40; mix-blend-mode: difference; }
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 40; mix-blend-mode: difference; border-bottom: 1px solid transparent; transition: background-color .25s, border-color .25s; }
+/* Past the hero the header gets a dark blurred bar so the nav never sits on top of page text */
+header.solid { mix-blend-mode: normal; background: rgba(10, 10, 10, .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
 header .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
 .logo { font-weight: 800; text-decoration: none; font-size: 18px; }
 .logo span { color: var(--green); }
@@ -37,9 +41,9 @@ nav a:hover { opacity: 1; color: var(--green); }
 .hero .wrap { position: relative; z-index: 1; }
 .hud { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 28px; }
 .hud b { color: var(--green); font-weight: 500; }
-.name { font-size: clamp(56px, 13.5vw, 196px); font-weight: 800; line-height: .86; letter-spacing: -.055em; text-transform: uppercase; }
+.name { font-size: clamp(56px, 13.5vw, 230px); font-weight: 800; line-height: .86; letter-spacing: -.055em; text-transform: uppercase; }
 .name .l2 { display: block; color: transparent; -webkit-text-stroke: 2px var(--green); }
-.name .dot { color: var(--orange); -webkit-text-stroke: 0; }
+.name .dot { display: inline-block; width: .17em; height: .17em; margin-left: .1em; border-radius: 50%; background: var(--orange); }
 .tagline { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
 .prompt { font-size: clamp(18px, 2.4vw, 28px); font-weight: 500; white-space: nowrap; }
 /* The rotating ending sits on top of a hidden copy of the longest ending, so the line keeps one width and the buttons never move */
@@ -131,6 +135,8 @@ nav a:hover { opacity: 1; color: var(--green); }
 .srow:hover .chip.main { border-color: var(--green); }
 .srow .used { color: var(--muted); font-size: 13px; }
 .srow .used b { color: var(--orange); font-weight: 400; }
+.srow .used a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.srow .used a:hover { color: var(--green); text-decoration-color: var(--green); }
 
 /* Experience: career as a git log */
 .log { list-style: none; margin: 0; padding: 0; position: relative; border-top: 1px solid var(--line); }
@@ -202,7 +208,7 @@ footer b { color: var(--green); font-weight: 400; }
   .now { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .wrap { padding: 0 18px; }
+  :root { --pad: 18px; }
   nav { gap: 14px; font-size: 12px; }
   nav .x { display: none; }
   .grid { grid-template-columns: 1fr; }
