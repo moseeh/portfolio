@@ -67,6 +67,14 @@ nav a:hover { opacity: 1; color: var(--green); }
 .head h2 span { color: var(--green); }
 .head .cmd { color: var(--muted); font-size: 13px; }
 .head .cmd b { color: var(--green); font-weight: 400; }
+/* Side title: a smaller title and its command sit in a left column and stay in view while the entries scroll past on the right */
+.split .wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; align-items: start; }
+.split .head { position: sticky; top: 104px; flex-direction: column; align-items: flex-start; gap: 14px; margin: 0; }
+.split .head h2 { font-size: clamp(30px, 3vw, 44px); }
+@media (max-width: 860px) {
+  .split .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .split .head { position: static; }
+}
 
 /* Now */
 .intro { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; color: var(--muted); margin: 0 0 36px; }
