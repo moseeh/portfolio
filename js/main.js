@@ -269,11 +269,6 @@
 
   /* ---------- canvases ---------- */
   var mesh = SCENES.createMesh(document.getElementById("mesh"));
-  var trace = SCENES.createTrace(
-    document.getElementById("flowCanvas"),
-    document.getElementById("flowLog"),
-    SITE.trace,
-  );
 
   var live = [];
   document.querySelectorAll("canvas[data-scene]").forEach(function (cv) {
@@ -318,29 +313,21 @@
     }
   }
 
-  /* The hero network and the trace strip only draw while on screen */
+  /* The hero network only draws while on screen */
   mesh.init();
   var last = performance.now();
-  var onScreen = { mesh: true, flow: true };
+  var onScreen = { mesh: true };
   if ("IntersectionObserver" in window) {
     var sio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        onScreen[e.target === mesh.el ? "mesh" : "flow"] = e.isIntersecting;
+        onScreen.mesh = e.isIntersecting;
       });
     });
     sio.observe(mesh.el);
-    sio.observe(trace.el);
   }
   function frame(now) {
     var dt = Math.max(0, Math.min(now - last, 60));
     last = now;
-    if (onScreen.flow) {
-      try {
-        trace.draw(dt);
-      } catch (e) {
-        console.error(e);
-      }
-    }
     if (onScreen.mesh) {
       try {
         mesh.draw();
@@ -355,8 +342,6 @@
     requestAnimationFrame(frame);
   }
   if (REDUCE) {
-    trace.draw(0, true);
-    trace.renderLog(0, true);
     mesh.draw();
     live.forEach(function (it) {
       for (var s = 0; s < 60; s++)
@@ -364,8 +349,6 @@
       paint(it, 1400);
     });
   } else {
-    trace.draw(0);
-    trace.renderLog(0);
     live.forEach(function (it) {
       paint(it, 0);
     });
@@ -384,8 +367,6 @@
   window.addEventListener("resize", function () {
     clearTimeout(rz);
     rz = setTimeout(function () {
-      trace.fit();
-      if (REDUCE) trace.draw(0, true);
       mesh.init();
       live.forEach(function (it) {
         it.f = SCENES.fit(it.cv);
