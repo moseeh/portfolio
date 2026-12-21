@@ -32,12 +32,32 @@ window.SITE = {
     },
     { dir: "frontend", items: ["Vue", "React / Next.js"] },
     { dir: "ai", items: ["AI agents", "MCP", "Ollama"] },
+    {
+      dir: "systems",
+      items: ["Concurrency", "Networking / HTTP", "CLI tools", "Algorithms"],
+    },
     { dir: "data", items: ["PostgreSQL", "SQLite", "MySQL", "Redis"] },
+    {
+      dir: "cloud",
+      items: ["GCP", "Cloud Run", "Spanner", "Pub/Sub", "Terraform"],
+    },
     { dir: "tools", items: ["Docker", "Git", "Linux", "CI/CD", "Claude Code"] },
   ],
 
   /* Public repos that are not project cards but still back a skill */
   moreRepos: [
+    {
+      title: "localhost",
+      lang: "RUST",
+      url: "https://github.com/moseeh/localhost",
+      uses: ["Rust", "Networking / HTTP", "Linux", "Git"],
+    },
+    {
+      title: "wget",
+      lang: "RUST",
+      url: "https://github.com/moseeh/wget",
+      uses: ["Rust", "Concurrency", "Networking / HTTP", "CLI tools", "Git"],
+    },
     {
       title: "TaskBridge",
       lang: "GO",
@@ -90,7 +110,7 @@ window.SITE = {
       lang: "RUST",
       line: "Self-driving cars cross an intersection with no traffic lights.",
       url: "https://github.com/moseeh/smart-road",
-      uses: ["Rust", "Git", "Linux"],
+      uses: ["Rust", "Git", "Linux", "Algorithms"],
     },
     {
       scene: "forum",
@@ -106,6 +126,7 @@ window.SITE = {
         "Docker",
         "Git",
         "Linux",
+        "Networking / HTTP",
       ],
     },
     {
@@ -114,7 +135,7 @@ window.SITE = {
       lang: "GO",
       line: "In-memory SQL-style database: indexes, joins, REPL and web UI.",
       url: "https://github.com/moseeh/godb",
-      uses: ["Go", "REST", "Git", "Linux"],
+      uses: ["Go", "REST", "Git", "Linux", "CLI tools"],
     },
     {
       scene: "filler",
@@ -122,7 +143,7 @@ window.SITE = {
       lang: "RUST",
       line: "An AI that fights for territory with heat maps.",
       url: "https://github.com/moseeh/filler",
-      uses: ["Rust", "Docker", "Git", "Linux"],
+      uses: ["Rust", "Docker", "Git", "Linux", "Algorithms"],
     },
     {
       scene: "ants",
@@ -130,7 +151,7 @@ window.SITE = {
       lang: "GO",
       line: "Ants through a graph in the fewest possible turns.",
       url: "https://github.com/moseeh/Go-Projects/tree/main/lem-in",
-      uses: ["Go", "Git", "Linux"],
+      uses: ["Go", "Git", "Linux", "Algorithms"],
     },
     {
       scene: "graph",
